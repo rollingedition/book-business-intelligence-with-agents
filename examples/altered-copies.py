@@ -5,11 +5,20 @@ asserts check that and that every other verdict holds."""
 import duckdb
 
 from lib.altered import copy_order, split_refund
-from lib.golden import golden_result, load_golden, results_match
+from lib.golden import golden_result, load_golden, results_match, tie_breaks
 from lib.model import MissingRecording, RecordedModel
 from lib.prompts import schema_only_messages
 from lib.tools import extract_sql
 from lib.warehouse import altered_copy, connect, describe_schema
+
+
+def matches(con, q, sql):   # the golden SQL runs again on each database, so each copy has its own golden result
+    rows, gold = con.execute(sql).fetchall(), golden_result(con, q)
+    # a match counts only if the data decides it: rows tied at a LIMIT come back in any order, so the query must also
+    # match under both tie-breaks
+    variants = [rows] + [con.execute(v).fetchall() for v in tie_breaks(sql, len(rows[0]) if rows else 1)]
+    return all(results_match(r, gold, q.order_matters, q.tolerance, q.absolute) for r in variants)
+
 
 shop = connect()
 # each copy picks the row it changes with its own seed; the cancelled order is one of 2025's largest, 11 units or more
@@ -21,9 +30,7 @@ verdicts = {}
 for q in load_golden():
     try:
         sql = extract_sql(model.complete(schema_only_messages(schema, q.question)))
-        # the golden SQL runs again on each copy, so each copy has its own golden result
-        match = {name: results_match(con.execute(sql).fetchall(), golden_result(con, q), q.order_matters, q.tolerance,
-                                     q.absolute) for name, con in {"shop": shop, **copies}.items()}
+        match = {name: matches(con, q, sql) for name, con in {"shop": shop, **copies}.items()}
     except (MissingRecording, duckdb.Error):   # a decline has no schema-only recording, and some of the model's SQL fails
         continue
     if match.pop("shop"):   # only a query that matches on the shop can stop matching on a copy

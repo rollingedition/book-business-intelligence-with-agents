@@ -32,6 +32,7 @@ say = "The code scores schema-only S Q L on every golden question and prints the
 
 [terms]
 "arXiv:2611.29009" = "archive twenty-six eleven, two nine zero zero nine"
+"RL" = "R L"
 "SUM" = "sum"
 "COUNT" = "count"
 "AVG" = "average"
