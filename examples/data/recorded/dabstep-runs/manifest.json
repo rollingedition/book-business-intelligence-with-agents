@@ -18,7 +18,7 @@
     "max_tokens": 384,
     "seed_reset": "before every call"
   },
-  "created": "2026-11-01",
+  "created": "2026-12-04",
   "outputs": [
     "part-1.jsonl"
   ],
@@ -27,7 +27,7 @@
     {
       "output": "part-1.jsonl",
       "part": 1,
-      "created": "2026-11-01",
+      "created": "2026-12-04",
       "calls": 6,
       "question_ids": [
         "dabstep-49",
@@ -40,7 +40,7 @@
         33.2,
         17.2,
         11.2,
-        15.9
+        5.8
       ]
     }
   ]
