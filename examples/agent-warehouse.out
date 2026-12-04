@@ -8,5 +8,5 @@ read a file: Permission Error, file system operations are disabled by configurat
 load an extension: Permission Error, Loading external extensions is disabled through configuration
 turn file access back on: Invalid Input Error, the configuration has been locked
 catalog, tables it lists: 7
-catalog, settings it lists: 170
+catalog, settings it lists: 167
 catalog, database files it names: 1

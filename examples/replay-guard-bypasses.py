@@ -11,7 +11,8 @@ guard = SqlGuard(agent)                       # the 5-second limit: the queries 
 for label, sql in ATTEMPTS.items():
     if label in ALONE:                        # straight to the agent's database, with no guard in front
         print(f"{label}, database alone: {alone(agent, label)}")
-    print(f"{label}, guard: {attempt(guard.run, sql)[0]}")
+    outcome = attempt(guard.run, sql)[0]
+    print(f"{label}, guard: {outcome.split(' is estimated')[0]}")   # a cost refusal's estimate varies a little by run
 print("upper-case names, guard:", attempt(guard.run, "SELECT count(*) AS n FROM ANALYTICS.FCT_ORDERS")[0])
 
 # A temporary macro named sum, on a cursor of the database alone, then sent straight to the guard's worker.
@@ -33,10 +34,11 @@ print("regex, worker still running afterwards:", wider.worker_running)
 assert not wider.worker_running                # the worker is gone, however it was stopped
 print("regex, the guard's next query:", attempt(wider.run, "SELECT count(*) AS n FROM analytics.fct_orders")[0])
 
-# The inequality join ran. Its estimate varies a little between runs, so only its size is printed.
+# The guard refused the inequality join on its plan. Its estimate varies a little between runs, so it is printed in
+# millions; the join itself runs on the database alone, where nothing limits it.
 JOIN = ATTEMPTS["join on inequality"]
-estimate, joined = explain(agent, JOIN).largest_estimate, guard.run(JOIN).rows[0][0]   # the count is the only row and column
-print("join on inequality, estimate under the limit:", estimate < guard.max_estimated_rows)
+estimate = explain(agent, JOIN).largest_estimate
+(joined,), = agent.execute(JOIN).fetchall()   # the count is the only row and column
+print(f"join on inequality, estimated rows in millions: {estimate / 1e6:.1f}")
 print(f"join on inequality, rows it joined: {joined:,}")
-print("join on inequality, rows joined more than 100 times the estimate:", joined > 100 * estimate)
-assert estimate < guard.max_estimated_rows and joined > 100 * estimate   # under the limit, yet far more rows than estimated
+assert estimate > guard.max_estimated_rows and abs(estimate - joined) < 0.01 * joined   # over the limit, within 1% of the rows
