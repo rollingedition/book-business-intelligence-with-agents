@@ -5,7 +5,7 @@ attrs==26.1.0
 cffi==2.1.1
 click==8.5.1
 contourpy==1.4.0
-cryptography==50.0.2
+cryptography==51.0.0
 cycler==0.12.1
 duckdb==2.0.1
 fonttools==4.69.1
