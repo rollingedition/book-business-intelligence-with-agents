@@ -10,8 +10,8 @@ cycler==0.12.1
 duckdb==2.0.1
 fonttools==4.69.1
 h11==0.16.0
-httpcore2==2.16.2
-httpx2==2.16.2
+httpcore2==2.17.0
+httpx2==2.17.0
 idna==3.20
 importlib-metadata==10.2.0
 jinja2==3.1.6
@@ -37,7 +37,7 @@ pyparsing==3.3.3
 python-dateutil==2.9.0.post0
 python-multipart==0.0.34
 pyyaml==6.0.4
-rapidfuzz==3.14.6
+rapidfuzz==3.14.7
 referencing==0.37.0
 rpds-py==2026.9.1
 six==1.17.0
