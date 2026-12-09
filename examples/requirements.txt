@@ -10,8 +10,8 @@ cycler==0.12.1
 duckdb==2.0.1
 fonttools==4.69.1
 h11==0.16.0
-httpcore2==2.17.1
-httpx2==2.17.1
+httpcore2==2.18.0
+httpx2==2.18.0
 idna==3.21
 importlib-metadata==10.2.0
 jinja2==3.1.6
