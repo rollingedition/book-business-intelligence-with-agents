@@ -10,8 +10,8 @@ cycler==0.12.1
 duckdb==2.0.1
 fonttools==4.69.1
 h11==0.16.0
-httpcore2==2.18.0
-httpx2==2.18.0
+httpcore2==2.18.1
+httpx2==2.18.1
 idna==3.21
 importlib-metadata==10.2.0
 jinja2==3.1.6
@@ -48,5 +48,5 @@ tabulate==0.10.0
 truststore==0.10.5
 typing-extensions==4.16.0
 typing-inspection==0.4.5
-uvicorn==0.55.0
+uvicorn==0.56.0
 zipp==4.1.2
