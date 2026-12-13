@@ -163,10 +163,14 @@ def parse(sql: str, dialect: str = DIALECT) -> exp.Expression:
     try:
         trees = [t for t in sqlglot.parse(sql, read=dialect, error_level=ErrorLevel.RAISE) if t is not None]
     except ParseError as e:
+        # sqlglot's parser recurses once per level of nesting. When that exhausts Python's stack it raises a
+        # ParseError caused by the RecursionError, at a column that depends on how deep the caller already was.
+        if isinstance(e.__cause__, RecursionError):
+            raise _too_deep() from None
         first = e.errors[0] if e.errors else {}
         raise GuardError("parse", f"the SQL doesn't parse: {first.get('description', e)} "
                                   f"at line {first.get('line')}, column {first.get('col')}") from None
-    except RecursionError:            # sqlglot's parser recurses once per level of nesting
+    except RecursionError:            # raised outside the parser's own handler, such as while tokenizing
         raise _too_deep() from None
     if len(trees) != 1:
         raise GuardError("statement", f"send one statement, not {len(trees)}")
