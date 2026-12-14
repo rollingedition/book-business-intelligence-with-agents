@@ -3,7 +3,9 @@
 `replay()` runs one of the book's agents over golden questions from its recordings and returns one `Run` per question:
 its answer, `grade()`'s outcome, and the model calls, seconds and prompt tokens the recording holds for it. The agents
 are chapter 3's schema-only SQL (`schema-only-sql`), chapter 6's metrics-first agent (`metric-agent-runs`) and
-chapter 8's declining agent (`decline-runs`, and `decline-runs-test` for the test split).
+chapter 8's declining agent (`decline-runs`, and `decline-runs-test` for the test split). Schema-only SQL is graded
+by `tie_safe_outcome()` in `lib/golden.py`, as everywhere else in the book: a correct answer that rests on a tie
+counts as wrong.
 
 `Scorecard` reports a set of runs on more than accuracy: accuracy with a Wilson interval, chapter 8's decline
 measures, the step limits, and the cost of a question in calls, seconds and tokens.
@@ -27,12 +29,12 @@ import duckdb
 from .agent import run_agent
 from .answers import Answer
 from .declining import DecliningToolbox, Tally
-from .golden import GoldenQuestion, golden_result, grade
+from .golden import GoldenQuestion, golden_result, grade, tie_safe_outcome
 from .metric_tools import MetricToolbox, catalog
 from .model import RECORDED, MissingRecording, RecordedModel, RecordedModels
 from .prompts import declining_prompt, messages_sha256, metrics_first_prompt, schema_only_messages
 from .semantic import SemanticLayer
-from .tools import extract_sql, run_sql
+from .tools import extract_sql
 from .warehouse import READ_ONLY_SETTINGS, build, describe_schema
 
 RECORDINGS = {"schema-only": ("schema-only-sql",), "metrics-first": ("metric-agent-runs",),
@@ -107,8 +109,8 @@ def replay(con: duckdb.DuckDBPyConnection, layer: SemanticLayer, agent: str, que
         if agent == "schema-only":
             try:
                 sql = extract_sql(meter.complete(schema_only_messages(schema, q.question)))
-                answer = run_sql(con, sql, role=q.role)
-                outcome = grade(q, answer, golden_result(con, q))
+                # the same rule as chapter 3's baseline: a correct answer that rests on a tie counts as wrong
+                answer, outcome = tie_safe_outcome(con, q, sql)
             except duckdb.Error:
                 answer, outcome = None, "error"
         else:

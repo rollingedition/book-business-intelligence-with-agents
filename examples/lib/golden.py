@@ -133,20 +133,30 @@ def tie_breaks(sql: str, width: int) -> list[str]:
     return queries
 
 
+def tie_safe_outcome(con: duckdb.DuckDBPyConnection, question: GoldenQuestion, sql: str) -> tuple[Answer, str]:
+    """Run SQL as written and grade its answer, counting a correct answer as "wrong" unless the data decides it.
+
+    A correct answer is graded again under both `tie_breaks()`: if rows tied at its LIMIT or in its order, so that
+    one tie-break gives a wrong result, the outcome is "wrong", whichever of the tied rows this run returned.
+    Returns the answer with its outcome; a query that fails to run raises `duckdb.Error`.
+    """
+    answer, gold = run_sql(con, sql, role=question.role), golden_result(con, question)
+    outcome = grade(question, answer, gold)
+    if outcome == "correct" and any(
+            grade(question, run_sql(con, variant, role=question.role), gold) != "correct"
+            for variant in tie_breaks(sql, len(answer.columns))):
+        outcome = "wrong"
+    return answer, outcome
+
+
 def schema_only_outcome(con: duckdb.DuckDBPyConnection, model, schema: str, question: GoldenQuestion) -> str:
     """Grade schema-only SQL on one golden question: the model's SQL runs as written, and "error" if it fails.
 
-    An answer is correct only if the data decides it: a correct answer is graded again under both `tie_breaks()`,
-    and if rows tied at its LIMIT or in its order, so that one tie-break gives a wrong result, it is "wrong".
+    An answer is correct only if the data decides it, by `tie_safe_outcome()`'s rule: rows that tie at its LIMIT
+    or in its order make a correct answer "wrong".
     """
     try:
         sql = extract_sql(model.complete(schema_only_messages(schema, question.question)))
-        answer, gold = run_sql(con, sql, role=question.role), golden_result(con, question)
-        outcome = grade(question, answer, gold)
-        if outcome == "correct" and any(
-                grade(question, run_sql(con, variant, role=question.role), gold) != "correct"
-                for variant in tie_breaks(sql, len(answer.columns))):
-            return "wrong"
-        return outcome
+        return tie_safe_outcome(con, question, sql)[1]
     except duckdb.Error:
         return "error"
