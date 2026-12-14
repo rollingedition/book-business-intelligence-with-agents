@@ -12,7 +12,7 @@ fonttools==4.69.1
 h11==0.16.0
 httpcore2==2.18.1
 httpx2==2.18.1
-idna==3.21
+idna==3.22
 importlib-metadata==10.2.0
 jinja2==3.1.6
 jsonschema==4.26.0
