@@ -21,8 +21,8 @@ kiwisolver==1.5.1
 lazy-importer==0.1.0
 markupsafe==3.0.4
 matplotlib==3.11.2
-mcp==2.3.0
-mcp-types==2.3.0
+mcp==2.4.0
+mcp-types==2.4.0
 metricflow==0.214.0
 more-itertools==10.8.0
 numpy==2.5.5
@@ -35,7 +35,7 @@ pydantic-core==2.50.5
 pyjwt==2.15.1
 pyparsing==3.3.4
 python-dateutil==2.9.0.post0
-python-multipart==0.0.36
+python-multipart==0.0.37
 pyyaml==6.0.5
 rapidfuzz==3.14.7
 referencing==0.37.0
@@ -43,7 +43,7 @@ rpds-py==2026.9.1
 six==1.17.0
 sqlglot==30.41.0
 sse-starlette==4.0.1
-starlette==1.10.0
+starlette==1.11.1
 tabulate==0.10.0
 truststore==0.10.5
 typing-extensions==4.16.0
