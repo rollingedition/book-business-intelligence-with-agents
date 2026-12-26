@@ -21,8 +21,8 @@ kiwisolver==1.5.1
 lazy-importer==0.1.0
 markupsafe==3.0.4
 matplotlib==3.11.2
-mcp==2.3.0
-mcp-types==2.3.0
+mcp==2.4.1
+mcp-types==2.4.1
 metricflow==0.214.0
 more-itertools==10.8.0
 numpy==2.5.5
