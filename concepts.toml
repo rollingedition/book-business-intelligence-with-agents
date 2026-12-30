@@ -1448,7 +1448,7 @@ section = "serve-over-mcp"
 wikidata = "Q133436854"
 
 [concepts.relations]
-implemented-by = [{ to = "mcp", versions = ">=2.3,<2.4" }]
+implemented-by = [{ to = "mcp", versions = ">=2.3,<2.5" }]
 same-as = ["https://rollingedition.com/concepts/artificial-intelligence/mcp-protocol"]
 
 [[concepts]]
@@ -1515,7 +1515,7 @@ section = "carry-the-role"
 applies_to = ["mcp"]
 
 [concepts.relations]
-implemented-by = [{ to = "mcp", versions = ">=2.3,<2.4" }]
+implemented-by = [{ to = "mcp", versions = ">=2.3,<2.5" }]
 
 [[concepts]]
 id = "token-audience"
@@ -1594,7 +1594,7 @@ applies_to = ["mcp"]
 
 [concepts.relations]
 broader = ["mcp-client"]
-implemented-by = [{ to = "mcp", versions = ">=2.3,<2.4" }]
+implemented-by = [{ to = "mcp", versions = ">=2.3,<2.5" }]
 
 [[concepts]]
 id = "mcp-host"
