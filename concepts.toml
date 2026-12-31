@@ -97,6 +97,8 @@ example = "one-metric-answer"
 
 [concepts.relations]
 prerequisite-of = ["metric-request"]
+computed-from = ["analytics-schema"]
+part-of = ["semantic-layer"]
 
 [[concepts]]
 id = "metric-request"
@@ -119,7 +121,7 @@ agrees = [{ book = "model-context-protocol-in-practice", definition = "A tool is
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/tool"]
-
+prerequisite-of = ["trace"]
 
 [[concepts]]
 id = "correct-outcome"
@@ -168,6 +170,7 @@ agrees = [{ book = "evaluating-llm-applications", definition = "A false refusal 
 
 [concepts.relations]
 contrasts-with = ["wrong-outcome"]
+broader = ["ai-agents/decline"]
 
 [[concepts]]
 id = "comparison-rule"
@@ -216,6 +219,7 @@ example = "gross-or-net-revenue"
 
 [concepts.relations]
 narrower = ["data-warehousing/net-revenue"]
+part-of = ["artificial-intelligence/business-glossary"]
 
 [[concepts]]
 id = "local-business-day"
@@ -225,6 +229,9 @@ context = "data-warehousing"
 definition = "The shop counts each order on its region's local business day, stored as `order_date_local` in the orders mart, beside the UTC timestamp `placed_at`."
 section = "time-and-calendars"
 example = "fiscal-year-and-local-day"
+
+[concepts.relations]
+prerequisite-of = ["net-revenue", "order-refunds"]
 
 [[concepts]]
 id = "legacy-table"
@@ -257,6 +264,9 @@ context = "llm-evaluation"
 definition = "One detailed taxonomy, NL2SQL-BUGs, sorts semantic errors in text-to-SQL into 9 categories and 31 subcategories, from 2,018 expert-annotated cases, 999 of them wrong"
 section = "definitions-not-in-schema"
 
+[concepts.relations]
+contrasts-with = ["failure-kind"]
+
 [[concepts]]
 id = "spider-2"
 term = "Spider 2.0"
@@ -275,6 +285,9 @@ context = "llm-evaluation"
 definition = "Five kinds of plausible wrong number: fan-out, a definition the schema doesn't hold, time zones and the fiscal calendar, a tempting table, and an unwritten filter."
 section = "wrong-numbers-decisions"
 example = "classify-schema-only-errors"
+
+[concepts.relations]
+measured-from = ["golden-question"]
 
 [[concepts]]
 id = "public-benchmark"
@@ -369,6 +382,7 @@ example = "golden-coverage"
 [concepts.relations]
 contrasts-with = ["unanswerable-item"]
 narrower = ["ambiguous-select-column"]
+prerequisite-of = ["ai-agents/ask-back"]
 
 [[concepts]]
 id = "unanswerable-item"
@@ -417,6 +431,7 @@ section = "layered-context"
 
 [concepts.relations]
 contrasts-with = ["data-warehousing/semantic-layer"]
+prerequisite-of = ["ai-agents/guarded-sql", "llm-evaluation/ablation"]
 
 [[concepts]]
 id = "schema"
@@ -428,7 +443,7 @@ section = "what-the-schema-says"
 
 [concepts.relations]
 part-of = ["layered-context"]
-
+prerequisite-of = ["artificial-intelligence/schema-only-text-to-sql"]
 
 [[concepts]]
 id = "schema-layer"
@@ -493,6 +508,7 @@ example = "retrieve-similar-queries"
 
 [concepts.relations]
 part-of = ["layered-context", "verified-query-repository"]
+contrasts-with = ["llm-evaluation/golden-question"]
 
 [[concepts]]
 id = "verified-query-repository"
@@ -509,7 +525,7 @@ example = "retrieve-similar-queries"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/lexical-retrieval"]
-
+part-of = ["layered-context"]
 
 [[concepts]]
 id = "token-budget"
@@ -551,7 +567,7 @@ applies_to = ["metricflow"]
 
 [concepts.relations]
 implemented-by = [{ to = "metricflow", versions = ">=0.214,<0.215" }]
-prerequisite-of = ["ai-agents/metrics-first"]
+prerequisite-of = ["ai-agents/metrics-first", "ai-agents/metric-tool", "ai-agents/semantic-server"]
 
 [[concepts]]
 id = "dimension"
@@ -749,6 +765,7 @@ applies_to = ["metricflow"]
 
 [concepts.relations]
 part-of = ["time-spine"]
+narrower = ["fiscal-year"]
 
 [[concepts]]
 id = "metric-filter"
@@ -784,6 +801,7 @@ example = "metric-tools"
 
 [concepts.relations]
 part-of = ["metrics-first"]
+broader = ["tool"]
 
 [[concepts]]
 id = "structured-reply"
@@ -820,6 +838,7 @@ example = "clarify-best-customers"
 
 [concepts.relations]
 part-of = ["metrics-first"]
+broader = ["tool"]
 
 [[concepts]]
 id = "step-limit"
@@ -852,6 +871,9 @@ definition = "Least privilege means that the agent's SQL runs on a connection th
 section = "least-privilege-database"
 example = "agent-warehouse"
 
+[concepts.relations]
+part-of = ["ai-agents/guarded-sql"]
+
 [[concepts]]
 id = "database-catalog"
 term = "database catalog"
@@ -873,6 +895,7 @@ example = "role-database"
 
 [concepts.relations]
 narrower = ["secure-view"]
+broader = ["access-control"]
 
 [[concepts]]
 id = "secure-view"
@@ -915,7 +938,7 @@ example = "block-raw-tables"
 
 [concepts.relations]
 contrasts-with = ["column-qualification"]
-
+part-of = ["ai-agents/guarded-sql"]
 
 [[concepts]]
 id = "explain"
@@ -929,6 +952,7 @@ applies_to = ["duckdb"]
 
 [concepts.relations]
 implemented-by = [{ to = "duckdb", versions = ">=2.0,<2.1" }]
+part-of = ["ai-agents/guarded-sql"]
 
 [[concepts]]
 id = "worker"
@@ -937,6 +961,9 @@ aliases = ["worker process"]
 definition = "The guard plans and runs the agent's query in a worker, a separate process started by `Worker` in `lib/sql_guard.py` that opens the agent's database file read-only with the guard's settings, and kills it when the 5-second deadline passes."
 section = "time-the-plan"
 example = "stop-a-slow-plan"
+
+[concepts.relations]
+part-of = ["ai-agents/guarded-sql"]
 
 [[concepts]]
 id = "repair"
@@ -982,6 +1009,9 @@ term = "nonexistent filter value"
 aliases = ["nonexistent filter values"]
 definition = "a nonexistent filter value, in PRACTIQ's terms, is a filter value no row holds, such as a region called `Europe`."
 section = "kinds-of-unanswerable"
+
+[concepts.relations]
+contrasts-with = ["llm-evaluation/unanswerable-item"]
 
 [[concepts]]
 id = "decline"
@@ -1069,6 +1099,7 @@ example = "decline-precision-recall"
 [concepts.relations]
 measured-from = ["decline"]
 contrasts-with = ["decline-recall"]
+part-of = ["scorecard"]
 
 [[concepts]]
 id = "decline-recall"
@@ -1081,6 +1112,7 @@ example = "decline-precision-recall"
 
 [concepts.relations]
 measured-from = ["decline"]
+part-of = ["scorecard"]
 
 [[concepts]]
 id = "selective-coverage"
@@ -1090,6 +1122,9 @@ definition = "Coverage is the share of questions the system answers"
 formula = "coverage          = questions answered with a number / questions asked"
 section = "measure-declines"
 example = "decline-precision-recall"
+
+[concepts.relations]
+part-of = ["scorecard"]
 
 [[concepts]]
 id = "selective-risk"
@@ -1102,7 +1137,7 @@ example = "decline-precision-recall"
 
 [concepts.relations]
 computed-from = ["wrong-outcome"]
-
+part-of = ["scorecard"]
 
 [[concepts]]
 id = "penalty-score"
@@ -1126,8 +1161,8 @@ definition = "A role is who is asking, `role` in the code"
 section = "who-may-see-what"
 
 [concepts.relations]
-part-of = ["provenance", "golden-question"]
-
+part-of = ["provenance", "golden-question", "audit-log"]
+prerequisite-of = ["role-view", "policy-layer", "llm-evaluation/forbidden-question", "ai-agents/binding-the-role-at-build"]
 
 [[concepts]]
 id = "access-control"
@@ -1150,6 +1185,8 @@ agrees = [{ book = "data-governance-as-code", definition = "A row filter limits 
 
 [concepts.relations]
 contrasts-with = ["column-mask"]
+part-of = ["policy-layer"]
+broader = ["access-control"]
 
 [[concepts]]
 id = "row-access-policy"
@@ -1158,6 +1195,9 @@ aliases = ["row access policies"]
 context = "data-governance"
 definition = "Snowflake's row access policies \"determine which rows to return in the query result\""
 section = "row-filters-in-compiler"
+
+[concepts.relations]
+broader = ["row-filter"]
 
 [[concepts]]
 id = "policy-layer"
@@ -1169,6 +1209,7 @@ example = "regional-lead-revenue"
 
 [concepts.relations]
 broader = ["semantic-layer"]
+prerequisite-of = ["policy-toolbox"]
 
 [[concepts]]
 id = "column-mask"
@@ -1182,6 +1223,7 @@ agrees = [{ book = "data-governance-as-code", definition = "a column mask change
 
 [concepts.relations]
 contrasts-with = ["denied-column"]
+part-of = ["role-view"]
 
 [[concepts]]
 id = "denied-column"
@@ -1214,6 +1256,10 @@ definition = "`PolicyLayer` then replaces each value of a group behind fewer tha
 section = "suppress-small-groups"
 example = "small-group-suppressed"
 
+[concepts.relations]
+part-of = ["policy-layer"]
+prerequisite-of = ["secondary-suppression"]
+
 [[concepts]]
 id = "differencing"
 term = "differencing"
@@ -1223,6 +1269,9 @@ definition = "Differencing involves an intruder using multiple overlapping table
 section = "differencing-limit"
 example = "difference-two-answers"
 agrees = [{ book = "data-governance-as-code", definition = "Differencing, comparing consecutive reports, is the attack Denning, Denning and Schwartz called a tracker." }]
+
+[concepts.relations]
+prerequisite-of = ["secondary-suppression"]
 
 [[concepts]]
 id = "secondary-suppression"
@@ -1239,6 +1288,10 @@ context = "data-governance"
 definition = "`PolicyToolbox`, chapter 6's metric tools over `PolicyLayer`, which end the run with a decline whose reason starts with \"forbidden\" when the policy refuses a request"
 section = "measure-access"
 example = "role-scope-score"
+
+[concepts.relations]
+broader = ["ai-agents/metric-tool"]
+part-of = ["ai-agents/semantic-server"]
 
 [[concepts]]
 id = "audit-log"
@@ -1281,6 +1334,9 @@ definition = "a scorecard reports wrong numbers, declines and failures apart, th
 section = "score-a-run"
 example = "scorecard"
 
+[concepts.relations]
+measured-from = ["golden-question", "artificial-intelligence/recording"]
+
 [[concepts]]
 id = "wilson-interval"
 term = "Wilson interval"
@@ -1293,6 +1349,7 @@ example = "scorecard"
 
 [concepts.relations]
 part-of = ["scorecard"]
+broader = ["https://rollingedition.com/concepts/artificial-intelligence/interval"]
 
 [[concepts]]
 id = "decline-reason"
@@ -1319,7 +1376,7 @@ agrees = [{ book = "evaluating-llm-applications", definition = "a judge: a model
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/judge"]
 contrasts-with = ["comparison-rule"]
-
+prerequisite-of = ["self-preference", "judge-calibration"]
 
 [[concepts]]
 id = "reference-label"
@@ -1331,8 +1388,7 @@ section = "calibrate-the-judge"
 example = "judge-agreement"
 
 [concepts.relations]
-computed-from = ["comparison-rule"]
-
+computed-from = ["comparison-rule", "golden-result"]
 
 [[concepts]]
 id = "judge-calibration"
@@ -1361,6 +1417,7 @@ wikidata = "Q1107106"
 contrasts-with = ["scotts-pi"]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/cohens-kappa"]
 close-to = ["https://rollingedition.com/concepts/artificial-intelligence/kappa"]
+part-of = ["judge-calibration"]
 
 [[concepts]]
 id = "scotts-pi"
@@ -1372,6 +1429,10 @@ formula = "kappa, pi    = (p_o − chance) / (1 − chance)"
 section = "calibrate-the-judge"
 example = "judge-agreement"
 wikidata = "Q17131579"
+
+[concepts.relations]
+part-of = ["judge-calibration"]
+computed-from = ["https://rollingedition.com/concepts/search-and-recommendation/observed-agreement"]
 
 [[concepts]]
 id = "self-preference"
@@ -1389,6 +1450,9 @@ context = "llm-evaluation"
 definition = "familiarity, text that has low perplexity for the judge"
 section = "calibrate-the-judge"
 
+[concepts.relations]
+measured-from = ["https://rollingedition.com/concepts/natural-language-processing/perplexity"]
+
 [[concepts]]
 id = "paired-difference"
 term = "paired difference"
@@ -1400,7 +1464,7 @@ example = "regression-gate"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/artificial-intelligence/paired-difference", "https://rollingedition.com/concepts/search-and-recommendation/per-query-differences"]
-
+computed-from = ["correct-outcome"]
 
 [[concepts]]
 id = "t-interval"
@@ -1411,8 +1475,8 @@ section = "gate-a-change"
 example = "regression-gate"
 
 [concepts.relations]
-computed-from = ["paired-difference"]
-
+computed-from = ["paired-difference", "https://rollingedition.com/concepts/search-and-recommendation/standard-error", "https://rollingedition.com/concepts/search-and-recommendation/t-distribution"]
+part-of = ["regression-gate"]
 
 [[concepts]]
 id = "stable-break"
@@ -1437,6 +1501,7 @@ example = "regression-gate"
 
 [concepts.relations]
 computed-from = ["paired-difference"]
+close-to = ["https://rollingedition.com/concepts/llm-observability/regression-gate"]
 
 [[concepts]]
 id = "model-context-protocol"
@@ -1461,6 +1526,7 @@ section = "serve-over-mcp"
 
 [concepts.relations]
 part-of = ["model-context-protocol"]
+prerequisite-of = ["server-toolbox"]
 
 [[concepts]]
 id = "mcp-server"
@@ -1495,6 +1561,7 @@ example = "list-metric-tools"
 
 [concepts.relations]
 part-of = ["mcp-server"]
+broader = ["tool"]
 
 [[concepts]]
 id = "binding-the-role-at-build"
@@ -1504,6 +1571,9 @@ context = "ai-agents"
 definition = "Binding the role at build means one server per person, which is what stdio gives you: the host starts a process for its user, and the process lives as long as the host needs it"
 section = "carry-the-role"
 example = "role-bound-at-build"
+
+[concepts.relations]
+contrasts-with = ["token-verifier"]
 
 [[concepts]]
 id = "token-verifier"
@@ -1556,6 +1626,9 @@ context = "ai-agents"
 definition = "Every tool of the semantic server returns a `ToolReply`, a pydantic model with two fields: `text`, the text the in-process tool shows the model, and `answer`, the answer with its rows and provenance, or nothing when the result doesn't end the run."
 section = "return-provenance"
 example = "tool-result-with-provenance"
+
+[concepts.relations]
+broader = ["structured-content"]
 
 [[concepts]]
 id = "tool-execution-error"
@@ -1615,6 +1688,9 @@ context = "ai-agents"
 definition = "`ServerToolbox` has the `call()` method the loop expects, and makes each call through an MCP client."
 section = "answer-through-a-host"
 example = "host-asks-the-server"
+
+[concepts.relations]
+part-of = ["mcp-host"]
 
 [retired]
 "llm-evaluation/coverage" = "llm-evaluation/selective-coverage"
