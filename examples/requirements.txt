@@ -1,5 +1,5 @@
 # Exact pins for every example, resolved together for CPython 3.12.15 (examples/.python-version) on x86_64-manylinux_2_36. Direct pins: duckdb, sqlglot, metricflow, mcp, pyyaml, matplotlib; the rest are their dependencies.
-annotated-types==0.8.0
+annotated-types==0.9.0
 anyio==4.16.0
 attrs==26.1.0
 cffi==2.1.1
