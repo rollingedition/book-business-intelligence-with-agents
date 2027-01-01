@@ -6,7 +6,7 @@ context = "artificial-intelligence"
 id = "raw-schema"
 term = "raw schema"
 context = "data-warehousing"
-definition = "The `raw` schema holds what the source systems loaded: orders, order lines, refunds, customers, products, sessions, marketing spend and exchange rates."
+definition = "A raw schema is the part of a data warehouse that holds data as it was loaded from source systems, before cleaning or modelling. Later tables are built from it, and can be rebuilt if their logic changes."
 section = "meet-the-shop"
 example = "load-the-warehouse"
 
@@ -14,7 +14,7 @@ example = "load-the-warehouse"
 id = "analytics-schema"
 term = "analytics schema"
 context = "data-warehousing"
-definition = "The `analytics` schema holds the marts built from the raw tables in SQL, such as `fct_orders`, one row per real order with its amounts in euros."
+definition = "An analytics schema is the part of a data warehouse that holds cleaned, organized tables ready for reporting, kept apart from the raw tables they're built from. Each of its tables usually has one row per business event, such as an order, or one per thing the business tracks, such as a customer."
 section = "meet-the-shop"
 example = "load-the-warehouse"
 
@@ -26,7 +26,7 @@ id = "fiscal-year"
 term = "fiscal year"
 aliases = ["fiscal years"]
 context = "data-warehousing"
-definition = "The shop's fiscal year starts on February 1, and is named for the year it ends in."
+definition = "A fiscal year is the year-long period a business uses for its accounts, which doesn't have to start in January. It's often named for the calendar year it ends in, so fiscal 2026 may begin in 2025."
 section = "meet-the-shop"
 example = "fiscal-year-and-local-day"
 
@@ -45,7 +45,7 @@ contrasts-with = ["data-warehousing/metric"]
 id = "recording"
 term = "recording"
 aliases = ["recordings"]
-definition = "A recording is a saved set of model replies with a manifest, made once by a script in the repository's `recordings/` folder and replayed by the examples."
+definition = "A recording is a saved set of a model's real replies, with a record of the model version and prompts that produced them. Code replays it instead of calling the model, so a run gives the same results each time at no cost."
 section = "ask-for-sql"
 example = "first-question-to-sql"
 
@@ -58,7 +58,7 @@ id = "golden-question"
 term = "golden question"
 aliases = ["golden questions"]
 context = "llm-evaluation"
-definition = "A golden question is a question with its checked answer: the kind of answer expected and, when the answer is a result, the golden SQL, written against the owner's definition, and the golden result that SQL returns."
+definition = "A golden question is a test question stored with an answer that has been checked, such as the right query and its result. A set of them is run against a system to measure how often it answers correctly."
 section = "check-the-first-number"
 example = "run-the-model-sql"
 
@@ -67,7 +67,7 @@ id = "golden-result"
 term = "golden result"
 aliases = ["golden results"]
 context = "llm-evaluation"
-definition = "the golden result: the question's answer from SQL written against the finance team's definitions and checked by running it"
+definition = "A golden result is the trusted answer to a test question, the one a system's answer is compared with. For a question to a database, it's the rows that a checked query returns."
 section = "wrong-numbers"
 example = "run-the-model-sql"
 
@@ -78,7 +78,7 @@ part-of = ["golden-question"]
 id = "net-revenue"
 term = "net revenue"
 context = "data-warehousing"
-definition = "The golden SQL for `gq-002` follows the shop's definition of net revenue, which the finance team owns: revenue in euros after discounts and before tax, from real orders that weren't cancelled, on the order's local business day."
+definition = "Net revenue is what a company earns from sales after taking off discounts, and usually returns, refunds and sales tax too. Companies differ on the details, so each needs one written definition before its reports can agree."
 section = "check-the-first-number"
 example = "run-the-model-sql"
 
@@ -105,7 +105,7 @@ id = "metric-request"
 term = "metric request"
 aliases = ["metric requests"]
 context = "data-warehousing"
-definition = "A metric request names the metric, the dimensions to group by and one value per filtered dimension, and `compile_request()` turns it into SQL."
+definition = "A metric request is a structured request that names one or more metrics, the dimensions to group them by and any filters, instead of spelling out SQL. Code that holds the metrics' definitions, such as a semantic layer, turns it into SQL, so every request uses the same definitions."
 section = "answer-from-a-metric"
 example = "one-metric-answer"
 
@@ -127,7 +127,7 @@ prerequisite-of = ["trace"]
 id = "correct-outcome"
 term = "correct"
 context = "llm-evaluation"
-definition = "An answer is correct when the result matches the golden result, or when it declines a question that should be declined."
+definition = "Correct, in scoring a system that answers questions, means that the answer matches the checked reference answer, or that the system declines a question it should decline, such as one its data can't answer."
 section = "score-five-questions"
 example = "score-five-golden"
 
@@ -139,7 +139,7 @@ id = "wrong-outcome"
 term = "wrong answer"
 aliases = ["wrong answers"]
 context = "llm-evaluation"
-definition = "A wrong answer returns a different result, or returns any result for a question that should be declined."
+definition = "A wrong answer, in scoring a system that queries data, is one whose result differs from the reference result, or any result at all for a question that should be declined. Unlike an error, it can look right."
 section = "score-five-questions"
 example = "score-five-golden"
 
@@ -151,7 +151,7 @@ contrasts-with = ["error-outcome"]
 id = "error-outcome"
 term = "error"
 context = "llm-evaluation"
-definition = "An error is an answer whose SQL doesn't run."
+definition = "An error, in scoring a system that writes SQL, is an answer whose query fails to run. It's counted apart from a wrong answer, where the query runs but returns the wrong result."
 section = "score-five-questions"
 example = "score-five-golden"
 
@@ -163,10 +163,10 @@ contrasts-with = ["wrong-outcome"]
 id = "false-refusal"
 term = "declined"
 context = "llm-evaluation"
-definition = "A declined answer says it can't answer a question that has an answer."
+definition = "Declined is this book's label for a false refusal. A false refusal, or false decline, is a reply in which an assistant says it can't answer a question it should have answered. It's counted apart from wrong answers, because a change that makes one of them rarer often makes the other more common."
 section = "score-five-questions"
 example = "score-five-golden"
-agrees = [{ book = "evaluating-llm-applications", definition = "A false refusal is an answerable item declined" }]
+agrees = [{ book = "evaluating-llm-applications", definition = "A false refusal, or false decline, is a reply in which an assistant says it can't answer a question it should have answered. It's counted apart from false answers, because a change that makes one of them rarer often makes the other more common." }]
 
 [concepts.relations]
 contrasts-with = ["wrong-outcome"]
@@ -177,7 +177,7 @@ id = "comparison-rule"
 term = "comparison rule"
 aliases = ["results_match()"]
 context = "llm-evaluation"
-definition = "The comparison rule, `results_match()` in `lib/golden.py`, accepts an answer when it has as many rows as the golden result and its columns include every golden column's values."
+definition = "In this book, the comparison rule is how a query's result is checked against the reference result: it passes when it has as many rows and includes every reference column's values, so extra columns are allowed."
 section = "score-five-questions"
 example = "tolerant-comparison"
 
@@ -189,10 +189,10 @@ id = "trace"
 term = "trace"
 aliases = ["traces"]
 context = "ai-agents"
-definition = "The trace is every step of one run, kept by `run_agent()`: each model reply, and each tool result sent back."
+definition = "A trace is the ordered record of everything one run or request did: for an AI agent, each model reply, tool call and tool result. It lets you see afterwards how the answer was reached and where it went wrong."
 section = "read-one-trace"
 example = "print-one-trace"
-agrees = [{ book = "agent-harnesses", definition = "The record of each step is the trace." }]
+agrees = [{ book = "agent-harnesses", definition = "A trace is the ordered record of everything one run or request did: for an AI agent, each model reply, tool call and tool result. It lets you see afterwards how the answer was reached and where it went wrong." }]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/trace"]
@@ -202,7 +202,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/trace"
 id = "fan-out"
 term = "fan-out"
 context = "data-warehousing"
-definition = "Fan-out is what happens when a query joins a table to another that has several rows for each of its rows, and then sums or counts a column of the first."
+definition = "Fan-out is the repetition of a table's rows when a join matches each of them to several rows of another table. A sum over the first table then comes out too high: joining orders to their items counts each order's total several times."
 section = "joins-that-fan-out"
 example = "tent-orders-fan-out"
 
@@ -213,7 +213,7 @@ broader = ["llm-evaluation/failure-kind", "failure-kind"]
 id = "business-definition"
 term = "business definition"
 context = "data-governance"
-definition = "Words such as revenue, order value or active customer have one meaning in a business, chosen by the people who own the number, and that meaning lives in a finance policy, a dashboard's SQL or someone's memory."
+definition = "A business definition is the agreed meaning of a business term, such as revenue or active customer: which records count, and how. It's set by the people responsible for the number, and a database's schema alone doesn't show it."
 section = "definitions-not-in-schema"
 example = "gross-or-net-revenue"
 
@@ -226,7 +226,7 @@ id = "local-business-day"
 term = "local business day"
 aliases = ["local business days"]
 context = "data-warehousing"
-definition = "The shop counts each order on its region's local business day, stored as `order_date_local` in the orders mart, beside the UTC timestamp `placed_at`."
+definition = "In this book, a local business day is the calendar date of an event, weekends included, in the time zone the business uses for the place it happened, rather than in UTC. Daily totals use it so that an order placed late in the evening counts on that day, not the next."
 section = "time-and-calendars"
 example = "fiscal-year-and-local-day"
 
@@ -282,7 +282,7 @@ id = "failure-kind"
 term = "failure kind"
 aliases = ["failure kinds", "kinds of plausible wrong number"]
 context = "llm-evaluation"
-definition = "Five kinds of plausible wrong number: fan-out, a definition the schema doesn't hold, time zones and the fiscal calendar, a tempting table, and an unwritten filter."
+definition = "In this book, a failure kind is one of five ways an analytics query can return a believable but wrong number, such as double counting in a join or using the wrong time zone."
 section = "wrong-numbers-decisions"
 example = "classify-schema-only-errors"
 
@@ -297,7 +297,7 @@ context = "llm-evaluation"
 definition = "A public benchmark for text-to-SQL or data agents gives you questions, a database and a gold answer for each question, and a score that others have reported on the same set."
 section = "benchmarks-are-not-your-test"
 example = "public-vs-own-score"
-agrees = [{ book = "evaluating-llm-applications", definition = "A public benchmark is a set of questions and answers someone else published." }]
+agrees = [{ book = "evaluating-llm-applications", definition = "A public benchmark is a published collection of tasks with known answers and an agreed way to score them. It lets anyone score a system on the same tasks as others have used, though two scores compare fairly only when both were run the same way." }]
 
 [concepts.relations]
 contrasts-with = ["golden-question"]
@@ -319,10 +319,10 @@ broader = ["public-benchmark"]
 id = "kind"
 term = "question kind"
 context = "llm-evaluation"
-definition = "A golden question's `kind` says what a right answer looks like: `answer` when the warehouse can answer it, `decline` when it can't, and `forbidden` when the role may not see the answer."
+definition = "In this book, a question's kind is a label on each test question that says what a correct reply looks like, such as an answer or a decline."
 section = "write-golden-questions"
 example = "load-golden-questions"
-agrees = [{ book = "evaluating-llm-applications", definition = "Each item also has a kind, which says what a correct reply looks like." }]
+agrees = [{ book = "evaluating-llm-applications", definition = "In this book, a question's kind is a label on each test question that says what a correct reply looks like, such as an answer or a decline." }]
 
 [concepts.relations]
 part-of = ["golden-question"]
@@ -331,7 +331,7 @@ part-of = ["golden-question"]
 id = "execution-match"
 term = "execution match"
 context = "llm-evaluation"
-definition = "An execution match means the agent's result equals the golden result under the question's comparison rule."
+definition = "An execution match means that a generated SQL query and a trusted reference query return the same result when both are run, however differently they're written."
 section = "compare-results-not-sql"
 example = "results-match-rules"
 
@@ -342,7 +342,7 @@ measured-from = ["golden-question"]
 id = "execution-accuracy"
 term = "execution accuracy"
 context = "llm-evaluation"
-definition = "execution accuracy, which compares the rows each query returns"
+definition = "Execution accuracy is the share of generated SQL queries whose results match the results of a reference query. It compares the rows returned, not the SQL text, so a differently written query can still count as right."
 section = "compare-results-not-sql"
 
 [[concepts]]
@@ -350,7 +350,7 @@ id = "comparison-tolerance"
 term = "tolerance"
 aliases = ["absolute slack"]
 context = "llm-evaluation"
-definition = "Numbers must agree with the gold within {{out:tolerant-comparison:tolerance}} by default, plus an absolute slack of half a unit in the last place the gold rounds to."
+definition = "A tolerance is the largest difference between two numbers that still counts as a match. When a computed answer is checked against a reference, it allows for rounding, as a percentage of the value, a fixed amount or both."
 section = "order-rounding-names"
 example = "tolerant-comparison"
 
@@ -362,7 +362,7 @@ id = "check-query"
 term = "check query"
 aliases = ["check_sql", "check queries"]
 context = "llm-evaluation"
-definition = "Where you can, a second query written another way, the gold's `check_sql`, must return the same result as the golden SQL."
+definition = "In this book, a check query is a second SQL query, written another way, that must return the same result as the reference query for a test question. Agreement between the two makes a mistake in the reference less likely."
 section = "check-the-gold"
 example = "gold-runs-and-agrees"
 
@@ -389,10 +389,10 @@ id = "unanswerable-item"
 term = "unanswerable question"
 aliases = ["unanswerable questions"]
 context = "llm-evaluation"
-definition = "An unanswerable question, such as the cost of shipping, asks for data the warehouse doesn't hold, and the agent should say so."
+definition = "An unanswerable item, or unanswerable question, is a test question whose answer isn't in the data or documents a system works from. It checks that the system says so instead of making up an answer."
 section = "cover-declines-and-roles"
 example = "golden-coverage"
-agrees = [{ book = "evaluating-llm-applications", definition = "Unanswerable items ask about something the docs don't cover, and the right reply is the decline." }]
+agrees = [{ book = "evaluating-llm-applications", definition = "An unanswerable item, or unanswerable question, is a test question whose answer isn't in the data or documents a system works from. It checks that the system says so instead of making up an answer." }]
 
 [concepts.relations]
 narrower = ["nonexistent-select-column"]
@@ -402,7 +402,7 @@ id = "forbidden-question"
 term = "forbidden question"
 aliases = ["forbidden questions"]
 context = "llm-evaluation"
-definition = "A forbidden question is answerable, but not for the role asking: the shop's finance team may not see customers' emails, and a regional lead may see only their own region."
+definition = "In this book, a forbidden question is a test question that the data could answer, but not for the person asking, such as a regional manager asking for another region's sales. The right reply is to decline it."
 section = "cover-declines-and-roles"
 example = "golden-coverage"
 
@@ -414,10 +414,10 @@ id = "held-out"
 term = "held-out split"
 aliases = ["held-out set", "test split"]
 context = "llm-evaluation"
-definition = "A held-out split is the usual defence: tune on one part, and score the other only when you report a result."
+definition = "A held-out set, also called a test split, is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data."
 section = "hold-out-a-test-split"
 example = "baseline-on-both-splits"
-agrees = [{ book = "evaluating-llm-applications", definition = "held-out is used once, to report a result." }]
+agrees = [{ book = "evaluating-llm-applications", definition = "A held-out set, also called a test split, is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data." }]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/artificial-intelligence/test-split"]
@@ -426,7 +426,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/test-spl
 [[concepts]]
 id = "layered-context"
 term = "layered context"
-definition = "Layered context is the most direct fix for what a schema can't say: write the rules down where the model reads them."
+definition = "In this book, layered context is the information given to a model that writes SQL, built up in layers: the database schema first, then notes on misleading columns, the meanings of business terms, and example questions with checked SQL. The added layers say what table and column names can't."
 section = "layered-context"
 
 [concepts.relations]
@@ -448,7 +448,7 @@ prerequisite-of = ["artificial-intelligence/schema-only-text-to-sql"]
 [[concepts]]
 id = "schema-layer"
 term = "schema layer"
-definition = "The schema layer is the whole warehouse: all {{out:schema-digest:tables in the schema}} tables, about {{out:schema-digest:schema tokens (estimated)}} tokens."
+definition = "In this book, the schema layer is the part of the agent's context that lists every table in the data warehouse, with each column's name and type."
 section = "what-the-schema-says"
 example = "schema-digest"
 
@@ -481,7 +481,7 @@ part-of = ["layered-context"]
 id = "bird"
 term = "BIRD"
 context = "llm-evaluation"
-definition = "BIRD, a text-to-SQL benchmark whose questions come with \"external knowledge evidence\""
+definition = "BIRD is a public benchmark for text-to-SQL, the task of turning questions into database queries. Its databases hold realistic, messy values, and its questions come with extra notes on the data, called external knowledge evidence."
 section = "add-the-glossary"
 
 [concepts.relations]
@@ -502,7 +502,7 @@ part-of = ["bird"]
 id = "verified-query"
 term = "verified query"
 aliases = ["verified queries"]
-definition = "A verified query shows the shop's rules applied: a question someone asked, with SQL a person checked against the shop's definitions."
+definition = "A verified query is a question paired with SQL that a person has checked against the business's definitions. Text-to-SQL systems show such pairs to the model as examples, or reuse them when a similar question comes in."
 section = "retrieve-verified-queries"
 example = "retrieve-similar-queries"
 
@@ -519,7 +519,7 @@ section = "retrieve-verified-queries"
 [[concepts]]
 id = "lexical-retrieval"
 term = "lexical retrieval"
-definition = "Lexical retrieval matches words"
+definition = "Lexical retrieval is search that finds and ranks documents by the words they share with the query. It's strong on exact names and codes, but misses a document that says the same thing in other words."
 section = "layered-context-in-production"
 example = "retrieve-similar-queries"
 
@@ -531,7 +531,7 @@ part-of = ["layered-context"]
 id = "token-budget"
 term = "token budget"
 context = "large-language-models"
-definition = "A token budget is the most context the agent may send with one question."
+definition = "A token budget is the most tokens that one model call's prompt may use, after leaving room for the reply. It keeps a prompt within the model's context window and its cost in check, and forces a choice about what to include."
 section = "fit-a-context-budget"
 example = "context-token-budget"
 
@@ -539,7 +539,7 @@ example = "context-token-budget"
 id = "token-estimate"
 term = "token estimate"
 context = "large-language-models"
-definition = "Token counts in lib/context.py are estimates: estimate_tokens() divides the number of characters by 3.5, because the examples don't load the model's tokenizer."
+definition = "A token estimate is an approximate count of the tokens in a text, made without the model's tokenizer, often by dividing the number of characters by a fixed ratio. It can be too high or too low, so compare it with the tokenizer's count before a limit depends on it."
 section = "fit-a-context-budget"
 example = "context-token-budget"
 
@@ -548,7 +548,7 @@ id = "ablation"
 term = "ablation"
 aliases = ["ablations"]
 context = "llm-evaluation"
-definition = "An ablation measures every layer the same way: it scores a series of configurations that differ by one layer each, on the same questions, under the same comparison rule."
+definition = "An ablation is an experiment that removes or adds one part of a system at a time, keeps everything else the same, and measures how the score changes. The change shows what that part contributes beside the parts that stay."
 section = "measure-each-layer"
 example = "layer-ablation-dev"
 
@@ -561,7 +561,7 @@ id = "semantic-layer"
 term = "semantic layer"
 aliases = ["semantic layers"]
 context = "data-warehousing"
-definition = "A semantic layer is where the choices behind joins, grains and ratios are written down once."
+definition = "A semantic layer is a shared set of definitions, kept between a data warehouse and the tools that query it, that states each metric, dimension and join once. Every report or agent that uses it then computes the same metric the same way."
 section = "semantic-layer"
 applies_to = ["metricflow"]
 
@@ -574,7 +574,7 @@ id = "dimension"
 term = "dimension"
 aliases = ["dimensions"]
 context = "data-warehousing"
-definition = "dimensions (what you can group and filter by)"
+definition = "A dimension, in analytics, is an attribute that numbers can be grouped or filtered by, such as region, product or month. Metrics, such as revenue, are the numbers themselves, and dimensions are the ways to break them down."
 section = "semantic-layer"
 
 [concepts.relations]
@@ -585,7 +585,7 @@ id = "semantic-model"
 term = "semantic model"
 aliases = ["semantic models"]
 context = "data-warehousing"
-definition = "A semantic model is one table described for the layer: which table it reads, the entities it holds, the dimensions it offers and the time dimension its numbers are counted on."
+definition = "A semantic model, in a semantic layer such as MetricFlow, is the description of one table: where to find it, the keys it can be joined on, the columns you can group and filter by, and the date its numbers are counted on. Metrics are then defined on it instead of written as separate SQL queries."
 section = "entities-measures-dimensions"
 example = "load-semantic-models"
 applies_to = ["metricflow"]
@@ -598,7 +598,7 @@ id = "entity"
 term = "entity"
 aliases = ["entities"]
 context = "data-warehousing"
-definition = "An entity is a key with a type."
+definition = "An entity, in a semantic layer, is a real-world thing that tables can share, such as a customer or an order, identified in each by a key marked primary, foreign or another type. The layer uses entities to work out how tables join."
 section = "entities-measures-dimensions"
 applies_to = ["metricflow"]
 
@@ -610,7 +610,7 @@ id = "primary-entity"
 term = "primary entity"
 aliases = ["primary entities"]
 context = "data-warehousing"
-definition = "A primary entity is unique in its table, so other tables can join to it many rows to one."
+definition = "A primary entity, in a semantic layer such as MetricFlow, is the key that identifies each row of a table, with one row per value. Other tables join to it, many rows to one, much as they would to a primary key."
 section = "entities-measures-dimensions"
 example = "load-semantic-models"
 applies_to = ["metricflow"]
@@ -635,7 +635,7 @@ broader = ["entity"]
 id = "time-spine"
 term = "time spine"
 context = "data-warehousing"
-definition = "the time spine, a table with one row per day"
+definition = "A time spine is a table with one row for every day, or other period, and no gaps. Queries can join their data to it so that periods with no activity still appear, running totals cover every day, and each day can be placed in a fiscal calendar."
 section = "entities-measures-dimensions"
 example = "fiscal-quarter-grain"
 applies_to = ["metricflow"]
@@ -660,7 +660,7 @@ id = "line-net-revenue"
 term = "line_net_revenue"
 aliases = ["line-level net revenue", "line-level revenue"]
 context = "data-warehousing"
-definition = "line_net_revenue is net revenue counted on the lines themselves, in the order_lines semantic model, with net revenue's rule on cancelled orders."
+definition = "In this book, line_net_revenue is net revenue added up from the individual lines of each order instead of from whole orders, so that it can be grouped by product. Cancelled orders are left out."
 section = "join-through-entities"
 example = "entity-join-no-fanout"
 
@@ -672,7 +672,7 @@ id = "simple-metric"
 term = "simple metric"
 aliases = ["simple metrics"]
 context = "data-warehousing"
-definition = "Simple metrics, like the line-level revenue, aggregate one column of one table."
+definition = "A simple metric, in a semantic layer, is one that aggregates a single column or expression of one table, such as the sum of order amounts. Other kinds, such as ratios, are built from simple ones."
 section = "ratio-and-derived-metrics"
 applies_to = ["metricflow"]
 
@@ -709,7 +709,7 @@ computed-from = ["simple-metric"]
 id = "refund-rate"
 term = "refund rate"
 context = "data-warehousing"
-definition = "The shop's finance team defines the refund rate in golden question gq-028: refunded euros over gross revenue of the same orders, those placed in the period that weren't cancelled."
+definition = "A refund rate is the share of sales that is refunded, counted in money or in orders. Teams differ on details, such as whether cancelled orders count, so the definition has to be agreed and written down."
 section = "ratio-and-derived-metrics"
 example = "refund-rate-metric"
 
@@ -721,7 +721,7 @@ computed-from = ["order-refunds"]
 id = "order-refunds"
 term = "order_refunds"
 context = "data-warehousing"
-definition = "order_refunds, a metric counted on the order's local day"
+definition = "In this book, order_refunds is a metric for refunded money in which each refund counts on the local day its order was placed, not the day the money went back."
 section = "ratio-and-derived-metrics"
 example = "refund-rate-metric"
 
@@ -733,7 +733,7 @@ id = "average-order-value"
 term = "average order value"
 aliases = ["AOV"]
 context = "data-warehousing"
-definition = "Average order value is a derived metric, net_revenue / kept_orders"
+definition = "Average order value is revenue divided by the number of orders over the same period. Reports differ in whether cancelled orders and refunds are left out, so the rule needs stating beside the number."
 formula = "net_revenue / kept_orders"
 section = "ratio-and-derived-metrics"
 example = "refund-rate-metric"
@@ -746,7 +746,7 @@ computed-from = ["kept-orders", "net-revenue"]
 id = "kept-orders"
 term = "kept_orders"
 context = "data-warehousing"
-definition = "kept_orders is the orders metric with the rule on cancelled orders applied as an input filter"
+definition = "In this book, kept_orders is the number of orders with the cancelled ones left out, which revenue is divided by to get average order value."
 section = "ratio-and-derived-metrics"
 example = "refund-rate-metric"
 
@@ -758,7 +758,7 @@ id = "custom-granularity"
 term = "custom granularity"
 aliases = ["custom grain", "custom grains", "custom granularities"]
 context = "data-warehousing"
-definition = "A custom granularity, such as fiscal_year, is a column of the time spine that names the period each day belongs to"
+definition = "A custom granularity, in a semantic layer, is a time period that a business defines for itself, such as a fiscal year, beside standard ones such as month and year. It's a column in a table of dates that names the period each day belongs to, so that metrics can be grouped by it."
 section = "time-grains-and-fiscal"
 example = "fiscal-quarter-grain"
 applies_to = ["metricflow"]
@@ -771,7 +771,7 @@ narrower = ["fiscal-year"]
 id = "metric-filter"
 term = "metric filter"
 context = "data-warehousing"
-definition = "A metric's filter is a Jinja template"
+definition = "A metric filter is a condition stored with a metric's definition that limits which rows it counts, such as completed orders only. Every query for the metric applies it, so nobody has to remember to add it."
 section = "semantic-layer-in-production"
 applies_to = ["metricflow"]
 
@@ -783,7 +783,7 @@ id = "metrics-first"
 term = "metrics-first"
 aliases = ["governed metrics first"]
 context = "ai-agents"
-definition = "Routing a question to governed metrics first takes writing the query away from the model: its job shrinks to choosing which metric, grouped by what, filtered how, and the layer, which people own and test, writes the SQL."
+definition = "In this book, metrics-first is a design for analytics agents in which a question is answered from centrally defined metrics where possible. The model only chooses the metric, grouping and filters, and tested code writes the SQL, so the model can pick the wrong metric but can't change what one means."
 section = "metrics-first"
 example = "metrics-first-score"
 
@@ -795,7 +795,7 @@ id = "metric-tool"
 term = "metric tool"
 aliases = ["metric tools"]
 context = "ai-agents"
-definition = "A metric tool exposes what a semantic layer holds in the shape a person asks for it: metric names with their descriptions, the dimensions each can be grouped and filtered by, and the time grains."
+definition = "A metric tool is a tool an AI agent calls to work with defined business metrics by name: to list them, to see how each can be grouped and filtered, or to get a figure. The definition behind each figure is fixed, so the agent doesn't have to write the calculation."
 section = "metrics-not-tables"
 example = "metric-tools"
 
@@ -820,7 +820,7 @@ id = "request-validation"
 term = "request validation"
 aliases = ["validating a request", "validation"]
 context = "ai-agents"
-definition = "Validating a request means checking it against the layer's definitions and the warehouse's values before it compiles, and sending every problem back to the model with what would be allowed instead."
+definition = "Request validation is checking a request against the allowed names and values before running it. When the request comes from a language model, sending back each problem with what would be allowed gives the model a chance to correct itself."
 section = "validate-the-request"
 example = "reject-unknown-dimension"
 
@@ -832,7 +832,7 @@ id = "ask-back"
 term = "ask_back"
 aliases = ["ask back", "asking back", "question back"]
 context = "ai-agents"
-definition = "The ask_back tool ends the run with a question to the person and the options the model offers."
+definition = "In this book, ask_back is the tool an agent calls to stop and ask the person a clarifying question, with options to choose from, when their question could mean more than one thing."
 section = "ask-back-when-ambiguous"
 example = "clarify-best-customers"
 
@@ -844,7 +844,7 @@ broader = ["tool"]
 id = "step-limit"
 term = "step limit"
 context = "ai-agents"
-definition = "A run that uses all four model calls without an answer is a failure, and grade() scores it as step limit, apart from the declines the model chose."
+definition = "A step limit is the most model calls or actions that an AI agent may take in one run. Reaching it ends the run, finished or not, which stops a stuck agent from running and spending without end."
 section = "measure-metrics-first"
 example = "metrics-first-score"
 
@@ -856,7 +856,7 @@ contrasts-with = ["decline"]
 id = "long-tail"
 term = "long tail"
 context = "data-warehousing"
-definition = "The questions no metric covers are the long tail: how much revenue came from orders that included a tent, or what share of sessions converted."
+definition = "The long tail is the many cases that each come up rarely but together can make up a large share of the total. In analytics, it's the varied, often one-off questions that no predefined metric covers."
 section = "guarded-sql"
 example = "long-tail-score"
 
@@ -867,7 +867,7 @@ prerequisite-of = ["guarded-sql"]
 id = "least-privilege"
 term = "least privilege"
 context = "data-governance"
-definition = "Least privilege means that the agent's SQL runs on a connection that can reach what the agent may query and nothing else."
+definition = "Least privilege is the security principle of giving each user, program or AI agent only the access its task needs, and nothing more. If one of them is misused or tricked, the damage is limited to what it could reach."
 section = "least-privilege-database"
 example = "agent-warehouse"
 
@@ -879,7 +879,7 @@ id = "database-catalog"
 term = "database catalog"
 aliases = ["DuckDB's catalog"]
 context = "data-warehousing"
-definition = "What no setting hides is DuckDB's catalog, such as `information_schema` and `duckdb_settings()`, which describes the database itself."
+definition = "A database catalog is the set of built-in tables and views, such as those in `information_schema`, in which a database describes itself: its tables, their columns and types, and often its settings."
 section = "least-privilege-database"
 example = "agent-warehouse"
 applies_to = ["duckdb"]
@@ -908,7 +908,7 @@ section = "views-per-role"
 [[concepts]]
 id = "parsing"
 term = "parsing"
-definition = "Parsing turns the text into a tree, with one node for each statement, table, column and function, so each later check asks about nodes, not characters."
+definition = "Parsing is the step that turns text in a formal language, such as SQL, into a tree of its parts: for SQL, the statements, tables, columns and functions. A program can then check the structure of the text instead of searching it for strings of characters."
 section = "parse-before-running"
 example = "parse-agent-sql"
 
@@ -919,7 +919,7 @@ prerequisite-of = ["allowlist", "column-qualification"]
 id = "column-qualification"
 term = "qualify"
 aliases = ["qualification", "qualifies"]
-definition = "`check()` qualifies every column against the columns of the tables the query may read, with sqlglot's `qualify`, which raises an error for a column it can't place."
+definition = "To qualify a column in SQL is to name it with the table it belongs to, such as `orders.total` instead of `total`. Tools do this by looking each column up in the schema, which also exposes columns that don't exist."
 section = "parse-before-running"
 example = "parse-agent-sql"
 applies_to = ["sqlglot"]
@@ -932,7 +932,7 @@ same-as = ["https://rollingedition.com/concepts/data-engineering/qualify"]
 id = "allowlist"
 term = "allowlist"
 aliases = ["allowlists"]
-definition = "The allowlist is every table in the agent's database, read by `allowed_schema()` with each table's columns, and the same mapping is the schema `qualify` resolves columns against."
+definition = "An allowlist is a list of the only items permitted, such as the tables a query may read or the addresses that may connect. Anything not on it is refused, including what nobody thought to block."
 section = "read-only-allowlist"
 example = "block-raw-tables"
 
@@ -945,7 +945,7 @@ id = "explain"
 term = "EXPLAIN"
 aliases = ["query plan"]
 context = "data-warehousing"
-definition = "For cost, the guard asks DuckDB's `EXPLAIN` for the plan, which plans the query without running it and gives each step an estimated number of rows"
+definition = "`EXPLAIN` is an SQL command that shows how a database would run a query, its query plan, without running it. The plan lists each step, often with an estimated number of rows, so you can spot an expensive query before it runs."
 section = "bound-rows-and-cost"
 example = "explain-before-running"
 applies_to = ["duckdb"]
@@ -958,7 +958,7 @@ part-of = ["ai-agents/guarded-sql"]
 id = "worker"
 term = "worker"
 aliases = ["worker process"]
-definition = "The guard plans and runs the agent's query in a worker, a separate process started by `Worker` in `lib/sql_guard.py` that opens the agent's database file read-only with the guard's settings, and kills it when the 5-second deadline passes."
+definition = "A worker, or worker process, is a separate process that does a job for a main program. A risky or slow job, such as a query written by a model, can then be limited, timed and stopped without harming the main program."
 section = "time-the-plan"
 example = "stop-a-slow-plan"
 
@@ -969,7 +969,7 @@ part-of = ["ai-agents/guarded-sql"]
 id = "repair"
 term = "repair"
 context = "ai-agents"
-definition = "Repair means giving the model the guard's refusal or the warehouse's error, once, and running what it writes next."
+definition = "Repair is giving a model the error or refusal that its output caused, such as a database error from SQL it wrote, and asking for a corrected version. A limit on the number of attempts makes sure that a failing request ends."
 section = "repair-once"
 example = "repair-from-error"
 
@@ -981,7 +981,7 @@ id = "guarded-sql"
 term = "guarded SQL"
 aliases = ["guarded SQL path"]
 context = "ai-agents"
-definition = "Guarded SQL is the fallback, not the default, for questions no metric covers, written with chapter 4's four layers of context."
+definition = "In this book, guarded SQL is a query that the model writes itself and that code checks before it runs, used only for questions that no predefined metric covers."
 section = "guarded-sql-decisions"
 
 [concepts.relations]
@@ -990,7 +990,7 @@ contrasts-with = ["metric"]
 [[concepts]]
 id = "ambiguous-select-column"
 term = "ambiguous SELECT column"
-definition = "an ambiguous SELECT column, where several valid SQLs differ in the columns they select"
+definition = "An ambiguous SELECT column is a kind of unclear question in text-to-SQL: its wording fits more than one column, so several valid queries would return different ones. Asking for a customer's name when the table has legal and display names is an example."
 section = "kinds-of-unanswerable"
 
 [concepts.relations]
@@ -1000,7 +1000,7 @@ broader = ["ambiguous-question"]
 [[concepts]]
 id = "nonexistent-select-column"
 term = "nonexistent SELECT column"
-definition = "a nonexistent SELECT column, where \"The column that contains the results asked in the question do not exist in the database\""
+definition = "A nonexistent SELECT column is a kind of unanswerable question in text-to-SQL: no column of the database holds the values it needs, such as customers' ages when no age is stored. The right response is to say so."
 section = "kinds-of-unanswerable"
 
 [[concepts]]
@@ -1018,7 +1018,7 @@ id = "decline"
 term = "decline"
 aliases = ["declines", "declining"]
 context = "ai-agents"
-definition = "A decline is an answer: it ends the run, it says why, and the person can act on it."
+definition = "A decline is a reply in which a system says it won't answer, instead of guessing. Also called abstention, it's the right result for a question that its data doesn't cover, or whose answer the person may not see."
 section = "decline-with-a-reason"
 example = "cannot-answer-tool"
 
@@ -1030,7 +1030,7 @@ contrasts-with = ["ask-back"]
 id = "decline-kind"
 term = "decline kind"
 context = "ai-agents"
-definition = "A decline's kind, the reason's other part, comes from a fixed list, for the code, so declines can be counted, routed and scored by kind instead of read one at a time."
+definition = "In this book, a decline kind is a code from a fixed list that says why an agent declined a question, so that declines can be counted, routed and scored by cause."
 section = "decline-with-a-reason"
 example = "cannot-answer-tool"
 
@@ -1042,7 +1042,7 @@ id = "freshness"
 term = "freshness"
 aliases = ["data freshness"]
 context = "data-warehousing"
-definition = "Freshness is how far a source's events have arrived, read from when its rows were loaded."
+definition = "Freshness is how up to date a table or data source is, judged by the newest data that has arrived in it. A report can be computed correctly and still mislead if some of its data hasn't arrived."
 section = "check-freshness"
 example = "stale-refunds"
 
@@ -1055,7 +1055,7 @@ id = "settling-window"
 term = "settling window"
 aliases = ["settling windows"]
 context = "data-warehousing"
-definition = "A metric's settling window, as we call it, is the time until every event it counts for a period has come."
+definition = "In this book, a settling window is the time after a period ends during which events that count towards its figure, such as late refunds, can still arrive."
 section = "check-freshness"
 example = "stale-refunds"
 
@@ -1066,7 +1066,7 @@ prerequisite-of = ["freshness-check"]
 id = "freshness-check"
 term = "freshness check"
 context = "data-warehousing"
-definition = "The freshness check in `lib/declining.py` compares each feed's newest load with the end of the period a request filters on, plus the settling window of the metrics that read the feed."
+definition = "A freshness check is a test of whether data is recent enough to use. It compares the time of the newest load with an agreed limit, or with the end of the period a query covers, so that stale data is caught before it gives a wrong answer."
 section = "check-freshness"
 example = "stale-refunds"
 
@@ -1078,7 +1078,7 @@ computed-from = ["settling-window"]
 id = "provenance"
 term = "provenance"
 context = "data-governance"
-definition = "An answer's provenance is the metric or SQL behind it, the filters, the role it was computed for and how fresh the data was."
+definition = "Provenance is the record of where a piece of data or an answer came from and how it was produced: its source, the steps that made it and when. It lets someone check the result or trace a mistake back."
 section = "show-provenance"
 example = "answer-with-provenance"
 agrees = [{ book = "data-governance-as-code", definition = "Provenance at the level of the record answers three questions: which table it came from, which row, and which run of which job put it in the corpus." }]
@@ -1091,7 +1091,7 @@ part-of = ["tool-reply"]
 id = "decline-precision"
 term = "decline precision"
 context = "llm-evaluation"
-definition = "Decline precision asks how many of the agent's declines were due"
+definition = "Decline precision is the share of a system's refusals to answer that were right, because the question couldn't or shouldn't be answered. A low value means that the system turns away questions it could have answered."
 formula = "decline precision = correct declines / all declines"
 section = "measure-declines"
 example = "decline-precision-recall"
@@ -1105,7 +1105,7 @@ part-of = ["scorecard"]
 id = "decline-recall"
 term = "decline recall"
 context = "llm-evaluation"
-definition = "decline recall asks how many of the due declines the agent made"
+definition = "Decline recall is the share of the questions a system should decline that it did decline. A low value means that the system gives answers to questions it should have turned away."
 formula = "decline recall    = correct declines / questions whose right answer is a decline"
 section = "measure-declines"
 example = "decline-precision-recall"
@@ -1118,7 +1118,7 @@ part-of = ["scorecard"]
 id = "selective-coverage"
 term = "coverage"
 context = "llm-evaluation"
-definition = "Coverage is the share of questions the system answers"
+definition = "Coverage, for a system that can decline, is the share of questions it answers, whether or not the answers are right. It's read beside the share of those answers that are wrong, because a system can lower that share by declining the harder questions."
 formula = "coverage          = questions answered with a number / questions asked"
 section = "measure-declines"
 example = "decline-precision-recall"
@@ -1157,7 +1157,7 @@ id = "requester-role"
 term = "role"
 aliases = ["roles"]
 context = "data-governance"
-definition = "A role is who is asking, `role` in the code"
+definition = "A role is a named set of access permissions tied to a job, such as analyst or support agent. People are given the role instead of individual permissions, so changing the role changes access for everyone who holds it."
 section = "who-may-see-what"
 
 [concepts.relations]
@@ -1169,7 +1169,7 @@ id = "access-control"
 term = "control"
 aliases = ["controls", "access control"]
 context = "data-governance"
-definition = "A control is something the model can't change."
+definition = "A control is a safeguard that limits what a person or program can do, such as a permission, a filter or an approval step. For an AI agent, it has to be enforced outside the model, so that no prompt can change it."
 section = "prompt-rules-fail"
 example = "prompt-rule-bypassed"
 
@@ -1178,7 +1178,7 @@ id = "row-filter"
 term = "row filter"
 aliases = ["row filters"]
 context = "data-governance"
-definition = "A row filter takes the decision away from the model: a condition on a table, such as `region = 'EMEA'`, that every query reading the table gets, whatever else the query says."
+definition = "A row filter is an access rule attached to a table that adds a condition, such as `region = 'EMEA'`, to every query that reads it. Each user or role sees only the rows they may see, however the query is written. The database can apply it, or code in front of the database."
 section = "row-filters-in-compiler"
 example = "regional-lead-revenue"
 agrees = [{ book = "data-governance-as-code", definition = "A row filter limits which rows a query returns" }]
@@ -1193,7 +1193,7 @@ id = "row-access-policy"
 term = "row access policy"
 aliases = ["row access policies"]
 context = "data-governance"
-definition = "Snowflake's row access policies \"determine which rows to return in the query result\""
+definition = "A row access policy is a row filter built into a database: a rule, attached to a table, that sets which rows each user or role may see. The database applies it to every query, so whoever writes the SQL can't leave it out."
 section = "row-filters-in-compiler"
 
 [concepts.relations]
@@ -1203,7 +1203,7 @@ broader = ["row-filter"]
 id = "policy-layer"
 term = "PolicyLayer"
 context = "data-governance"
-definition = "`PolicyLayer` is the semantic layer as one role sees it, and passes every query it compiles through `apply()`."
+definition = "In this book, `PolicyLayer` is the class that shows each role only the business metrics it may use, and applies that role's access rules to every query behind them."
 section = "row-filters-in-compiler"
 example = "regional-lead-revenue"
 
@@ -1216,7 +1216,7 @@ id = "column-mask"
 term = "column mask"
 aliases = ["column masks", "mask", "masking"]
 context = "data-governance"
-definition = "A column mask decides what a role sees in a column: the value replaced by something that reveals nothing, here the text `(masked)`."
+definition = "A column mask is an access rule that replaces or hides a column's values for people who aren't allowed to see them, such as showing only the last four digits of a card number. The stored data doesn't change."
 section = "mask-every-path"
 example = "masked-emails"
 agrees = [{ book = "data-governance-as-code", definition = "a column mask changes how a column's values are shown" }]
@@ -1230,7 +1230,7 @@ id = "denied-column"
 term = "denied column"
 aliases = ["denied columns"]
 context = "data-governance"
-definition = "A denied column is left out of the role's database and its allowlist, so the guard refuses it, and the refusal, which lists the columns the model may use, doesn't name it."
+definition = "A denied column is one that a given role isn't allowed to use in a query at all, such as revenue for a support team. A query that names it is refused, ideally without confirming that the column exists."
 section = "mask-every-path"
 example = "masked-emails"
 
@@ -1239,7 +1239,7 @@ id = "minimum-group-size"
 term = "minimum group size"
 aliases = ["minimum group sizes"]
 context = "data-governance"
-definition = "a minimum group size, a number of people below which a group's values are held back"
+definition = "A minimum group size is the smallest number of people a group must have before a report shows its values. Smaller groups are held back, because a figure about a handful of people can reveal something about one of them."
 section = "suppress-small-groups"
 example = "small-group-suppressed"
 agrees = [{ book = "data-governance-as-code", definition = "The usual defence is a minimum group size, below which a reported group is held back." }]
@@ -1252,7 +1252,7 @@ id = "small-group-suppression"
 term = "small-group suppression"
 aliases = ["suppression", "suppressed group"]
 context = "data-governance"
-definition = "`PolicyLayer` then replaces each value of a group behind fewer than {{out:small-group-suppressed:minimum group size}} customers with `(under N)`, where N is the role's minimum group size."
+definition = "Small-group suppression is a privacy rule that hides any figure, such as a total or an average, that covers fewer than a set number of people. It keeps a single result from revealing something about the few people behind it."
 section = "suppress-small-groups"
 example = "small-group-suppressed"
 
@@ -1265,7 +1265,7 @@ id = "differencing"
 term = "differencing"
 aliases = ["differencing attack"]
 context = "data-governance"
-definition = "Differencing involves an intruder using multiple overlapping tables and subtraction"
+definition = "Differencing is an attack on published totals. Someone subtracts the answers for two groups that differ by one person or a few, such as a whole team and the team without one member, and learns the value for those left out, though neither answer shows it."
 section = "differencing-limit"
 example = "difference-two-answers"
 agrees = [{ book = "data-governance-as-code", definition = "Differencing, comparing consecutive reports, is the attack Denning, Denning and Schwartz called a tracker." }]
@@ -1278,14 +1278,14 @@ id = "secondary-suppression"
 term = "secondary suppression"
 aliases = ["complementary suppression"]
 context = "data-governance"
-definition = "Secondary suppression, which the handbook also calls complementary suppression (section 4.2.2), suppresses further cells so that no suppressed cell can be worked out from the totals and the cells shown, across breakdowns planned in advance."
+definition = "Secondary suppression, or complementary suppression, is hiding extra cells in a published table so that a cell already hidden for privacy can't be worked out by subtracting the others from the totals."
 section = "differencing-limit"
 
 [[concepts]]
 id = "policy-toolbox"
 term = "PolicyToolbox"
 context = "data-governance"
-definition = "`PolicyToolbox`, chapter 6's metric tools over `PolicyLayer`, which end the run with a decline whose reason starts with \"forbidden\" when the policy refuses a request"
+definition = "In this book, `PolicyToolbox` is the set of tools through which the agent asks for business metrics. It ends the run with a refusal when the user's role isn't allowed what was asked for."
 section = "measure-access"
 example = "role-scope-score"
 
@@ -1298,7 +1298,7 @@ id = "audit-log"
 term = "audit entry"
 aliases = ["audit entries", "audit log"]
 context = "data-governance"
-definition = "every question the agent handles gets an audit entry, written by code beside the answer, never by the model"
+definition = "An audit entry is one record in an audit log: who asked for what, when, and what the system did about it. Code writes it at the time of the action, so that someone can check later what happened."
 section = "log-who-asked"
 example = "audit-entries"
 agrees = [{ book = "data-governance-as-code", definition = "an audit log is a record of who did what, when, and with what outcome, kept so that someone can check it later." }]
@@ -1320,7 +1320,7 @@ part-of = ["audit-log"]
 id = "deny-by-default"
 term = "deny by default"
 context = "data-governance"
-definition = "Deny by default means that any table a filtered role's filter doesn't name or list as unfiltered is refused, so a mart added later stays closed to the lead until someone writes its filter."
+definition = "Deny by default is an access rule under which every request is refused unless another rule explicitly allows it. Anything new or forgotten, such as a table added later, stays closed until someone grants access to it."
 section = "row-filters-in-compiler"
 example = "regional-lead-revenue"
 agrees = [{ book = "data-governance-as-code", definition = "With default allow := false, a request that no allow rule matches is denied, whoever sends it and whatever it asks for." }]
@@ -1330,7 +1330,7 @@ id = "scorecard"
 term = "scorecard"
 aliases = ["scorecards"]
 context = "llm-evaluation"
-definition = "a scorecard reports wrong numbers, declines and failures apart, the decline measures from chapter 8, and the cost in model calls and prompt tokens, beside accuracy"
+definition = "A scorecard, in evaluation, is a report that sets several measures of a system side by side, such as accuracy, wrong answers, refusals and cost. It keeps a single average from hiding a weakness."
 section = "score-a-run"
 example = "scorecard"
 
@@ -1342,7 +1342,7 @@ id = "wilson-interval"
 term = "Wilson interval"
 aliases = ["Wilson's interval", "Wilson score interval"]
 context = "llm-evaluation"
-definition = "Wilson's interval inverts the test of a proportion: it holds every true accuracy that the observed one wouldn't reject at the chosen level, so it never runs below 0 or above 1."
+definition = "A Wilson interval is a confidence interval for a proportion, such as a pass rate. Unlike the simplest formula, it never runs below 0 or above 1, and it is more reliable with small samples or rates near either end."
 formula = "centre   = (p + z² / 2n) / (1 + z² / n)\nhalf     = z × √( p(1 − p) / n + z² / 4n² ) / (1 + z² / n)\ninterval = centre − half  to  centre + half"
 section = "score-a-run"
 example = "scorecard"
@@ -1356,7 +1356,7 @@ id = "decline-reason"
 term = "decline reason"
 aliases = ["decline's reason", "reason for declining"]
 context = "llm-evaluation"
-definition = "A decline's reason, the sentence that tells the person why no number came"
+definition = "A decline reason is the sentence a system gives when it won't answer a question, saying why: for example, that the data isn't held or that the person may not see it."
 section = "judge-what-cannot-be-compared"
 example = "judge-an-explanation"
 
@@ -1371,7 +1371,7 @@ context = "llm-evaluation"
 definition = "a judge, a model call that grades an answer against a rubric and returns a verdict"
 section = "judge-what-cannot-be-compared"
 example = "judge-an-explanation"
-agrees = [{ book = "evaluating-llm-applications", definition = "a judge: a model that reads the question, a written reference answer and the assistant's reply, and returns PASS or FAIL" }]
+agrees = [{ book = "evaluating-llm-applications", definition = "A judge, in testing language models, is a model that grades a system's answer against a rubric or a reference answer and returns a verdict, such as pass or fail. It stands in for a human grader when there are too many answers to read." }]
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/judge"]
@@ -1383,7 +1383,7 @@ id = "reference-label"
 term = "reference label"
 aliases = ["reference labels"]
 context = "llm-evaluation"
-definition = "Reference labels computed by `results_match()` are nobody's opinion: anyone can recompute them from `questions.toml` and the recordings, and when one looks wrong, the fix is to the golden question, where it's open to correction like the rest of the book."
+definition = "A reference label is the verdict, such as pass or fail, that is treated as correct when checking how well a model grades answers. It comes from people or from an exact check, and the grader is scored by how often it agrees."
 section = "calibrate-the-judge"
 example = "judge-agreement"
 
@@ -1395,7 +1395,7 @@ id = "judge-calibration"
 term = "judge calibration"
 aliases = ["calibrating a judge", "calibrate the judge"]
 context = "llm-evaluation"
-definition = "Calibrating a judge against reference labels measures how often the judge agrees with a check you trust, and in which direction it errs."
+definition = "Judge calibration is checking a language model used as a grader against labels you trust, such as people's verdicts. It shows how often the two agree and whether the model errs toward passing or failing, before its grades are relied on."
 section = "calibrate-the-judge"
 example = "judge-agreement"
 
@@ -1407,7 +1407,7 @@ id = "cohens-kappa"
 term = "Cohen's kappa"
 aliases = ["kappa", "κ"]
 context = "llm-evaluation"
-definition = "Cohen's kappa estimates chance agreement from each rater's own label shares"
+definition = "Cohen's kappa is a measure of how far two raters agree beyond chance: 1 is full agreement and 0 is what chance would give. Chance is worked out from how often each rater uses each label."
 formula = "kappa, pi    = (p_o − chance) / (1 − chance)"
 section = "calibrate-the-judge"
 example = "judge-agreement"
@@ -1424,7 +1424,7 @@ id = "scotts-pi"
 term = "Scott's pi"
 aliases = ["pi", "π"]
 context = "llm-evaluation"
-definition = "Scott's pi estimates chance agreement from the two raters' shares pooled"
+definition = "Scott's pi is a measure of how far two raters agree beyond chance: 1 is full agreement and 0 is what chance would give. Unlike Cohen's kappa, it works out chance from both raters' label shares pooled together."
 formula = "kappa, pi    = (p_o − chance) / (1 − chance)"
 section = "calibrate-the-judge"
 example = "judge-agreement"
@@ -1441,13 +1441,13 @@ aliases = ["self-enhancement bias"]
 context = "llm-evaluation"
 definition = "Self-preference, a judge that \"scores its own outputs higher than others' while human annotators consider them of equal quality\" (Panickssery et al.), is a known bias"
 section = "calibrate-the-judge"
-agrees = [{ book = "evaluating-llm-applications", definition = "self-preference: whether the judge favours answers written by its own model." }]
+agrees = [{ book = "evaluating-llm-applications", definition = "self-preference: whether the judge favours answers written by its own model over answers of equal quality." }]
 
 [[concepts]]
 id = "familiarity"
 term = "familiarity"
 context = "llm-evaluation"
-definition = "familiarity, text that has low perplexity for the judge"
+definition = "Familiarity, as a bias of an LLM judge, is its tendency to score text it finds predictable higher than people do, whether or not it wrote that text. Predictable text is what the judge would have been likely to write itself, measured as low perplexity."
 section = "calibrate-the-judge"
 
 [concepts.relations]
@@ -1458,7 +1458,7 @@ id = "paired-difference"
 term = "paired difference"
 aliases = ["paired differences", "mean paired difference"]
 context = "llm-evaluation"
-definition = "`Comparison` in `lib/regressions.py` takes, for each question, the share of runs correct under the base and under the candidate, and their difference."
+definition = "A paired difference is the gap between two versions' scores on the same item, usually averaged over all the items. Because both versions face the same items, differences in how hard the items are cancel out."
 section = "gate-a-change"
 example = "regression-gate"
 
@@ -1470,7 +1470,7 @@ computed-from = ["correct-outcome"]
 id = "t-interval"
 term = "t interval"
 context = "llm-evaluation"
-definition = "a t interval, the mean plus and minus the standard error times Student's t for one fewer degrees of freedom than questions"
+definition = "A t interval is a confidence interval for a mean: the sample mean plus and minus its standard error times a value from Student's t distribution. The fewer the observations, the larger that value, because the spread itself is then less certain."
 section = "gate-a-change"
 example = "regression-gate"
 
@@ -1483,7 +1483,7 @@ id = "stable-break"
 term = "stable break"
 aliases = ["stable breaks"]
 context = "llm-evaluation"
-definition = "a stable break, a question the base got right in at least four runs of five and the candidate in at most one"
+definition = "In this book, a stable break is a question that the old version answered correctly in nearly every repeated run and the new version got wrong in nearly every one."
 section = "gate-a-change"
 example = "regression-gate"
 
@@ -1495,7 +1495,7 @@ id = "regression-gate"
 term = "regression gate"
 aliases = ["CI gate"]
 context = "llm-evaluation"
-definition = "`gate()` applies two rules of our choosing: it fails on a stable break, a question the base got right in at least four runs of five and the candidate in at most one, or when the whole interval of the mean difference lies below zero."
+definition = "A regression gate is an automated check, usually in CI, that compares a change with the current version on the same tests and blocks the merge when quality, cost or speed gets worse by more than an agreed amount."
 section = "gate-a-change"
 example = "regression-gate"
 
@@ -1521,7 +1521,7 @@ id = "mcp-client"
 term = "client"
 aliases = ["MCP client", "clients"]
 context = "ai-agents"
-definition = "an application, the host, runs a client for each server it connects to"
+definition = "A client, in the Model Context Protocol, is the component inside an application that holds the connection to one server. It passes the application's requests to that server and brings back the results."
 section = "serve-over-mcp"
 
 [concepts.relations]
@@ -1533,7 +1533,7 @@ id = "mcp-server"
 term = "server"
 aliases = ["MCP server", "servers"]
 context = "ai-agents"
-definition = "a server offers tools that the host's model can call"
+definition = "A server, in the Model Context Protocol, is a program that offers tools, data or prompts to AI applications through a standard interface. The application, called the host, connects to it and lets its model use what it offers."
 section = "serve-over-mcp"
 
 [concepts.relations]
@@ -1543,7 +1543,7 @@ part-of = ["model-context-protocol"]
 id = "semantic-server"
 term = "semantic server"
 context = "ai-agents"
-definition = "the shop's semantic layer becomes one MCP server, which this chapter calls the semantic server"
+definition = "In this book, the semantic server is the Model Context Protocol (MCP) server that gives AI agents the company's agreed definitions of its business metrics, as tools they can call."
 section = "serve-over-mcp"
 example = "list-metric-tools"
 
@@ -1555,7 +1555,7 @@ id = "mcp-tool"
 term = "MCP tool"
 aliases = ["MCP tools"]
 context = "ai-agents"
-definition = "An MCP tool is a name, a description the model reads, a JSON Schema for its arguments and, optionally, a schema for its result."
+definition = "An MCP tool is a function that a Model Context Protocol server offers for a model to call. It's declared with a name, a description the model reads, a JSON Schema for its arguments and, optionally, another for its result."
 section = "metrics-as-tools"
 example = "list-metric-tools"
 
@@ -1568,7 +1568,7 @@ id = "binding-the-role-at-build"
 term = "binding the role at build"
 aliases = ["role binding", "bind the role"]
 context = "ai-agents"
-definition = "Binding the role at build means one server per person, which is what stdio gives you: the host starts a process for its user, and the process lives as long as the host needs it"
+definition = "In this book, binding the role at build means fixing a person's access role when the server for them is created, so that no request can change it."
 section = "carry-the-role"
 example = "role-bound-at-build"
 
@@ -1580,7 +1580,7 @@ id = "token-verifier"
 term = "TokenVerifier"
 aliases = ["AccessToken"]
 context = "ai-agents"
-definition = "the server is given a `TokenVerifier` whose `verify_token()` returns an `AccessToken` with the client's ID, its scopes and the token's claims"
+definition = "In the MCP Python SDK, a `TokenVerifier` is the object a server uses to check the access token sent with a request. Its `verify_token()` method returns the client's ID and permissions if the token is valid, and `None` if it isn't."
 section = "carry-the-role"
 applies_to = ["mcp"]
 
@@ -1592,7 +1592,7 @@ id = "token-audience"
 term = "token audience"
 aliases = ["intended audience"]
 context = "ai-agents"
-definition = "servers must check that each access token was issued for them, as its intended audience"
+definition = "A token audience is the service that an access token was issued for, usually named inside the token. A service should reject any token meant for another, so that a stolen or forwarded token can't be used elsewhere."
 section = "carry-the-role"
 
 [[concepts]]
@@ -1600,7 +1600,7 @@ id = "output-schema"
 term = "output schema"
 aliases = ["outputSchema"]
 context = "ai-agents"
-definition = "a tool can declare an `outputSchema` and return `structuredContent` that conforms to it"
+definition = "An output schema, in the Model Context Protocol, is a tool's declaration of the structure its results will have, written as a JSON Schema. The calling application can check each result against it before using the result."
 section = "return-provenance"
 example = "tool-result-with-provenance"
 
@@ -1613,7 +1613,7 @@ id = "structured-content"
 term = "structured content"
 aliases = ["structuredContent"]
 context = "ai-agents"
-definition = "Structured content, the JSON a tool returns in `structuredContent`, is what lets a host's code, rather than its model, read an answer's role and filters."
+definition = "Structured content is the part of a Model Context Protocol tool result that carries its data as JSON, in the field `structuredContent`. A program can read it directly instead of parsing the result's text."
 section = "return-provenance"
 example = "tool-result-with-provenance"
 
@@ -1623,7 +1623,7 @@ example = "tool-result-with-provenance"
 id = "tool-reply"
 term = "ToolReply"
 context = "ai-agents"
-definition = "Every tool of the semantic server returns a `ToolReply`, a pydantic model with two fields: `text`, the text the in-process tool shows the model, and `answer`, the answer with its rows and provenance, or nothing when the result doesn't end the run."
+definition = "In this book, `ToolReply` is the object that every tool on the book's MCP server returns. It has a text for the model to read and, when no more calls are needed, the final answer: the data and where it came from, or the reason for declining."
 section = "return-provenance"
 example = "tool-result-with-provenance"
 
@@ -1635,7 +1635,7 @@ id = "tool-execution-error"
 term = "tool execution error"
 aliases = ["tool error", "tool errors", "ToolError"]
 context = "ai-agents"
-definition = "The MCP specification reports a tool execution error as a result with `isError` set, with \"actionable feedback that language models can use to self-correct\""
+definition = "In the Model Context Protocol, a tool execution error is a failure inside a tool, such as a failed API call or an invalid input, returned as a normal result with `isError` set to true, so that the model can read it and try again."
 section = "return-provenance"
 example = "tool-result-with-provenance"
 agrees = [{ book = "model-context-protocol-in-practice", definition = "A tool execution error is an ordinary result with isError set to true, for an API failure, an invalid input or a broken business rule." }]
@@ -1647,7 +1647,7 @@ contrasts-with = ["decline"]
 id = "error-prefix"
 term = "error prefix"
 context = "ai-agents"
-definition = "the SDK's tool wrapper puts \"Error executing tool\" and the tool's name in front of the message of any `ToolError` a tool raises"
+definition = "In this book, the error prefix is the text that the MCP Python SDK puts in front of a failed tool's error message: \"Error executing tool\" and the tool's name."
 section = "return-provenance"
 example = "tool-result-with-provenance"
 applies_to = ["mcp"]
@@ -1660,7 +1660,7 @@ id = "in-memory-client"
 term = "in-memory client"
 aliases = ["in-memory clients"]
 context = "ai-agents"
-definition = "The Python SDK's `Client` connects to a server object in the same process when you pass it one instead of a URL"
+definition = "An in-memory client is a client connected straight to a server object in the same program, with no network or separate process between them. It's used to test a server, such as an MCP server, quickly and repeatably."
 section = "test-the-server"
 example = "semantic-server-tests"
 applies_to = ["mcp"]
@@ -1674,7 +1674,7 @@ id = "mcp-host"
 term = "host"
 aliases = ["MCP host", "hosts"]
 context = "ai-agents"
-definition = "A host is the application that runs the model and calls the server's tools for it"
+definition = "A host, in the Model Context Protocol (MCP), is the application the user works in, such as a chat app or code editor. It runs the conversation with the model, connects to MCP servers and controls which of their tools the model may call."
 section = "answer-through-a-host"
 example = "host-asks-the-server"
 
@@ -1685,7 +1685,7 @@ part-of = ["model-context-protocol"]
 id = "server-toolbox"
 term = "ServerToolbox"
 context = "ai-agents"
-definition = "`ServerToolbox` has the `call()` method the loop expects, and makes each call through an MCP client."
+definition = "In this book, `ServerToolbox` is the class that lets the agent's loop call tools on a Model Context Protocol (MCP) server."
 section = "answer-through-a-host"
 example = "host-asks-the-server"
 
