@@ -34,7 +34,7 @@ example = "fiscal-year-and-local-day"
 id = "schema-only-text-to-sql"
 term = "schema-only text-to-SQL"
 aliases = ["schema-only SQL"]
-definition = "Schema-only text-to-SQL means the model is given the name and type of every column and the person's question, and nothing else, and writes the SQL."
+definition = "Schema-only text-to-SQL is having a language model write a database query from two things alone: a question in plain words, and the database's schema, which is its tables with each column's name and type. The query can run and still be wrong, because a schema doesn't say which records count."
 section = "ask-for-sql"
 example = "first-question-to-sql"
 
@@ -91,7 +91,7 @@ id = "metric"
 term = "metric"
 aliases = ["metrics", "defined metric"]
 context = "data-warehousing"
-definition = "A metric is a business measure written down once, by the people who own it: a name, a description a person can check, how it is computed from the marts, the rule for which rows count, and the dimensions it may be grouped and filtered by."
+definition = "A metric, in business analytics, is a number that a business tracks, such as revenue, with its definition: how it's computed, which records count and what it can be grouped or filtered by. On the same data, everyone who uses the definition gets the same number."
 section = "answer-from-a-metric"
 example = "one-metric-answer"
 
@@ -114,10 +114,10 @@ id = "tool"
 term = "tool"
 aliases = ["tools"]
 context = "ai-agents"
-definition = "A tool is a function the model may ask the code to run, by replying with a JSON object that names it and gives its arguments."
+definition = "A tool, for a language model, is a function that a program lets the model ask for, described by its name, what it does and the arguments it takes. The model writes the request, and the program decides whether to run it."
 section = "answer-from-a-metric"
 example = "one-metric-answer"
-agrees = [{ book = "model-context-protocol-in-practice", definition = "A tool is a named action with a description and an input schema, and the model decides whether to call it and with what" }]
+agrees = [{ book = "model-context-protocol-in-practice", definition = "A tool, in the Model Context Protocol, is a function that a server offers for a language model to use, described by its name, what it does and the arguments it takes. The model decides when to call it and with what, but the application makes the call and can refuse." }]
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/tool"]
@@ -238,7 +238,7 @@ id = "legacy-table"
 term = "legacy table"
 aliases = ["legacy tables", "tempting table"]
 context = "data-warehousing"
-definition = "Most warehouses keep tables that nobody should query any more and nobody can drop: an older mart that old dashboards read, a copy from a migration, a table built for one analysis."
+definition = "A legacy table is an old database table that nobody should query any more but that hasn't been removed, often because older reports still read it. Its names can look right while its numbers follow out-of-date definitions."
 section = "the-tempting-table"
 example = "legacy-table-answer"
 
@@ -250,7 +250,7 @@ id = "unwritten-filter"
 term = "unwritten filter"
 aliases = ["unwritten filters"]
 context = "data-warehousing"
-definition = "Some rules about which rows count are so familiar to the people who own a number that nobody writes them down: cancelled orders don't count as revenue, test accounts aren't customers, a refund belongs to the month of its order."
+definition = "In this book, an unwritten filter is a rule about which records count, such as leaving out cancelled orders, that the people who own a number follow but never wrote down. A query that leaves it out still runs, but its number is wrong."
 section = "unwritten-filters"
 example = "cancelled-lines-counted"
 
@@ -261,7 +261,7 @@ broader = ["llm-evaluation/failure-kind", "failure-kind"]
 id = "nl2sql-bugs"
 term = "NL2SQL-BUGs"
 context = "llm-evaluation"
-definition = "One detailed taxonomy, NL2SQL-BUGs, sorts semantic errors in text-to-SQL into 9 categories and 31 subcategories, from 2,018 expert-annotated cases, 999 of them wrong"
+definition = "NL2SQL-BUGs is a benchmark for finding and classifying semantic errors in SQL written from plain-language questions, where a query runs but doesn't answer what was asked. Liu and colleagues built it from 2,018 expert-annotated examples, and sort the errors into 9 categories and 31 subcategories."
 section = "definitions-not-in-schema"
 
 [concepts.relations]
@@ -271,7 +271,7 @@ contrasts-with = ["failure-kind"]
 id = "spider-2"
 term = "Spider 2.0"
 context = "llm-evaluation"
-definition = "Spider 2.0, a benchmark of enterprise text-to-SQL tasks"
+definition = "Spider 2.0 is a public benchmark that tests how well AI systems write SQL for the kind of work companies do. Lei and colleagues drew its tasks from enterprise databases, many with hundreds of columns or more, and one task can take several queries."
 section = "the-tempting-table"
 
 [concepts.relations]
@@ -294,7 +294,7 @@ id = "public-benchmark"
 term = "public benchmark"
 aliases = ["public benchmarks"]
 context = "llm-evaluation"
-definition = "A public benchmark for text-to-SQL or data agents gives you questions, a database and a gold answer for each question, and a score that others have reported on the same set."
+definition = "A public benchmark is a published collection of tasks with known answers and an agreed way to score them. It lets anyone score a system on the same tasks as others have used, though two scores compare fairly only when both were run the same way."
 section = "benchmarks-are-not-your-test"
 example = "public-vs-own-score"
 agrees = [{ book = "evaluating-llm-applications", definition = "A public benchmark is a published collection of tasks with known answers and an agreed way to score them. It lets anyone score a system on the same tasks as others have used, though two scores compare fairly only when both were run the same way." }]
@@ -308,7 +308,7 @@ id = "dabstep"
 term = "DABstep"
 aliases = ["Data Agent Benchmark for Multi-step Reasoning"]
 context = "llm-evaluation"
-definition = "DABstep asks questions about a payments processor's transactions, scores only the final answer, and keeps the answers to most of its tasks hidden for its leaderboard"
+definition = "DABstep, the Data Agent Benchmark for Multi-step Reasoning, is a public benchmark of data-analysis questions that take an AI agent several steps to answer. Researchers at Adyen, a payments company, and Hugging Face built it from Adyen's own work, and it scores only the final answer."
 section = "benchmarks-are-not-your-test"
 example = "public-vs-own-score"
 
@@ -375,7 +375,7 @@ id = "ambiguous-question"
 term = "ambiguous question"
 aliases = ["ambiguous questions"]
 context = "llm-evaluation"
-definition = "An ambiguous question, such as \"Who are our best customers?\", has several reasonable answers, and the agent should say which choices it needs."
+definition = "An ambiguous question is one whose words can mean more than one thing, so that each reading has its own answer. \"Who are our best customers?\" is one: best could mean those who spend the most or those who order most often."
 section = "cover-declines-and-roles"
 example = "golden-coverage"
 
@@ -438,7 +438,7 @@ id = "schema"
 term = "schema"
 aliases = ["schemas"]
 context = "data-warehousing"
-definition = "A schema tells a model which tables exist, what their columns are called and what type each column holds."
+definition = "A schema, in databases, is the description of how data is laid out: which tables exist, what their columns are called and what type of value each one holds."
 section = "what-the-schema-says"
 
 [concepts.relations]
@@ -459,7 +459,7 @@ part-of = ["layered-context"]
 id = "column-note"
 term = "column note"
 aliases = ["column notes"]
-definition = "A column note is a sentence about one table or column that says what its name doesn't: which rows the table holds, the unit and sign of an amount, the time zone of a timestamp, the values a column takes, or that a table is deprecated."
+definition = "A column note is a sentence kept with a table or one of its columns that says what the name doesn't: which rows the table holds, the unit and sign of an amount, the time zone of a timestamp, the values a column takes, or that a table is deprecated."
 section = "describe-columns"
 example = "column-descriptions"
 
@@ -470,7 +470,7 @@ part-of = ["layered-context"]
 id = "business-glossary"
 term = "business glossary"
 aliases = ["glossary"]
-definition = "A business glossary lists the business words whose meaning a company's teams chose, and writes each meaning in terms of the warehouse's tables and columns."
+definition = "A business glossary lists a company's business words, such as revenue or new customer, with the meaning its teams have agreed for each. With one written meaning, people and programs can use a word the same way."
 section = "add-the-glossary"
 example = "glossary-context"
 
@@ -492,7 +492,7 @@ broader = ["public-benchmark"]
 id = "external-knowledge-evidence"
 term = "external knowledge evidence"
 context = "llm-evaluation"
-definition = "hints that link a question's words to the database, such as what a term means as a formula over columns"
+definition = "External knowledge evidence, in the BIRD benchmark for turning questions into SQL, is a hint given with a question that links its words to the database, such as the formula over columns that a term stands for."
 section = "add-the-glossary"
 
 [concepts.relations]
@@ -513,7 +513,7 @@ contrasts-with = ["llm-evaluation/golden-question"]
 [[concepts]]
 id = "verified-query-repository"
 term = "verified query repository"
-definition = "Snowflake's Cortex Analyst keeps a verified query repository of \"questions and corresponding SQL queries to answer them\""
+definition = "A verified query repository, in Snowflake's Cortex Analyst, is a collection of questions paired with SQL that has been checked to answer them. Cortex Analyst, an assistant that answers questions from a company's data, draws on the pairs that resemble a new question."
 section = "retrieve-verified-queries"
 
 [[concepts]]
@@ -624,7 +624,7 @@ id = "foreign-entity"
 term = "foreign entity"
 aliases = ["foreign entities"]
 context = "data-warehousing"
-definition = "A foreign entity is a key that points at another table's primary entity, and it may repeat."
+definition = "A foreign entity, in a semantic layer such as MetricFlow, is a key in one table that points at a row of another, such as the customer ID on each order. It may repeat, because one customer can place many orders."
 section = "entities-measures-dimensions"
 applies_to = ["metricflow"]
 
@@ -648,7 +648,7 @@ id = "measure"
 term = "measure"
 aliases = ["measures"]
 context = "data-warehousing"
-definition = "the measure: an aggregation declared on the semantic model, which a metric then names"
+definition = "A measure, in older versions of the MetricFlow semantic layer, is an aggregation of a table's rows, such as the sum of a column, declared in the description of that table. A metric then names the measure instead of stating the calculation itself."
 section = "entities-measures-dimensions"
 applies_to = ["metricflow"]
 
@@ -684,7 +684,7 @@ id = "ratio-metric"
 term = "ratio metric"
 aliases = ["ratio metrics"]
 context = "data-warehousing"
-definition = "A ratio metric divides one metric by another"
+definition = "A ratio metric is a metric that divides one total by another, such as revenue divided by the number of orders. It's computed from a group's two totals, not as the average of each row's own ratio."
 section = "ratio-and-derived-metrics"
 example = "refund-rate-metric"
 
@@ -697,7 +697,7 @@ id = "derived-metric"
 term = "derived metric"
 aliases = ["derived metrics"]
 context = "data-warehousing"
-definition = "a derived metric combines several metrics with an expression"
+definition = "A derived metric, in a semantic layer, is one computed from other metrics with any formula, such as profit as revenue minus costs. It uses each one's own definition, so a change to a metric reaches everything derived from it."
 section = "ratio-and-derived-metrics"
 example = "refund-rate-metric"
 
@@ -808,7 +808,7 @@ id = "structured-reply"
 term = "structured reply"
 aliases = ["structured replies"]
 context = "ai-agents"
-definition = "A structured reply is one the code can parse into a typed object and check field by field."
+definition = "A structured reply, from a language model, also called structured output, is an answer in a fixed format, such as JSON with set fields, instead of free text. A program can then read each field and check it before acting on it."
 section = "request-not-sql"
 example = "model-returns-a-request"
 
@@ -889,7 +889,7 @@ id = "role-view"
 term = "role's view"
 aliases = ["role view", "role's views"]
 context = "data-governance"
-definition = "A role's view of a table returns the rows that role may see, with a masked column holding a constant and a denied column left out."
+definition = "In this book, a role's view is the version of a table that one role, such as support, may read: only the rows it may see, without the columns it's denied, and with a constant in place of each masked value."
 section = "views-per-role"
 example = "role-database"
 
@@ -902,7 +902,7 @@ id = "secure-view"
 term = "secure view"
 aliases = ["secure views"]
 context = "data-governance"
-definition = "Snowflake's secure views hide their definition and skip optimizations that could expose filtered rows"
+definition = "A secure view, in the Snowflake data warehouse, is a stored query, read like a table, that shows its definition only to authorized users and skips optimizations that could expose the rows it filters out."
 section = "views-per-role"
 
 [[concepts]]
@@ -1007,7 +1007,7 @@ section = "kinds-of-unanswerable"
 id = "nonexistent-filter-value"
 term = "nonexistent filter value"
 aliases = ["nonexistent filter values"]
-definition = "a nonexistent filter value, in PRACTIQ's terms, is a filter value no row holds, such as a region called `Europe`."
+definition = "A nonexistent filter value, in text-to-SQL, is a value that a question names but no row of the database holds, such as a region that isn't in the data. A query for it runs and finds nothing, which can look like an answer."
 section = "kinds-of-unanswerable"
 
 [concepts.relations]
@@ -1081,7 +1081,7 @@ context = "data-governance"
 definition = "Provenance is the record of where a piece of data or an answer came from and how it was produced: its source, the steps that made it and when. It lets someone check the result or trace a mistake back."
 section = "show-provenance"
 example = "answer-with-provenance"
-agrees = [{ book = "data-governance-as-code", definition = "Provenance at the level of the record answers three questions: which table it came from, which row, and which run of which job put it in the corpus." }]
+agrees = [{ book = "data-governance-as-code", definition = "Provenance is the record of where a piece of data or an answer came from and how it was produced: its source, the steps that made it and when. It lets someone check the result or trace a mistake back." }]
 
 [concepts.relations]
 part-of = ["tool-reply"]
@@ -1130,7 +1130,7 @@ part-of = ["scorecard"]
 id = "selective-risk"
 term = "selective risk"
 context = "llm-evaluation"
-definition = "selective risk is the error rate on the questions the system answers"
+definition = "Selective risk, for a system that can decline, is the share of the answers it gives that are wrong. Questions it declines don't count, so the figure means little without coverage, the share of questions it answers."
 formula = "selective risk    = wrong numbers / questions answered with a number"
 section = "measure-declines"
 example = "decline-precision-recall"
@@ -1143,7 +1143,7 @@ part-of = ["scorecard"]
 id = "penalty-score"
 term = "penalty score"
 context = "llm-evaluation"
-definition = "In the penalty score, each question scores one point for a right answer or a right decline, nothing for declining an answerable question, and minus c for a wrong number, including an answer to a question it should have declined; the score is the mean over the questions"
+definition = "A penalty score, for a system that can decline, is the average of its points: one for each right answer or right refusal, none for refusing a question that has an answer, and a chosen number taken away for each wrong answer, one to an unanswerable question included. Higher is better."
 formula = "penalty score     = (right answers + correct declines − c × wrong numbers) / questions asked"
 section = "measure-declines"
 example = "decline-precision-recall"
@@ -1178,10 +1178,10 @@ id = "row-filter"
 term = "row filter"
 aliases = ["row filters"]
 context = "data-governance"
-definition = "A row filter is an access rule attached to a table that adds a condition, such as `region = 'EMEA'`, to every query that reads it. Each user or role sees only the rows they may see, however the query is written. The database can apply it, or code in front of the database."
+definition = "A row filter is an access rule attached to a table that adds a condition, such as `region = 'EMEA'`, to every query that reads it. Each user or role sees only the rows they may see, as long as every query goes through whatever applies the filter: the database, or code in front of it."
 section = "row-filters-in-compiler"
 example = "regional-lead-revenue"
-agrees = [{ book = "data-governance-as-code", definition = "A row filter limits which rows a query returns" }]
+agrees = [{ book = "data-governance-as-code", definition = "A row filter is an access rule attached to a table that adds a condition, such as `region = 'EMEA'`, to every query that reads it. Each user or role sees only the rows they may see, as long as every query goes through whatever applies the filter: the database, or code in front of it." }]
 
 [concepts.relations]
 contrasts-with = ["column-mask"]
@@ -1219,7 +1219,7 @@ context = "data-governance"
 definition = "A column mask is an access rule that replaces or hides a column's values for people who aren't allowed to see them, such as showing only the last four digits of a card number. The stored data doesn't change."
 section = "mask-every-path"
 example = "masked-emails"
-agrees = [{ book = "data-governance-as-code", definition = "a column mask changes how a column's values are shown" }]
+agrees = [{ book = "data-governance-as-code", definition = "A column mask is an access rule that replaces or hides a column's values for people who aren't allowed to see them, such as showing only the last four digits of a card number. The stored data doesn't change." }]
 
 [concepts.relations]
 contrasts-with = ["denied-column"]
@@ -1242,7 +1242,7 @@ context = "data-governance"
 definition = "A minimum group size is the smallest number of people a group must have before a report shows its values. Smaller groups are held back, because a figure about a handful of people can reveal something about one of them."
 section = "suppress-small-groups"
 example = "small-group-suppressed"
-agrees = [{ book = "data-governance-as-code", definition = "The usual defence is a minimum group size, below which a reported group is held back." }]
+agrees = [{ book = "data-governance-as-code", definition = "A minimum group size is the smallest number of people a group must have before a report shows its values. Smaller groups are held back, because a figure about a handful of people can reveal something about one of them." }]
 
 [concepts.relations]
 prerequisite-of = ["small-group-suppression"]
@@ -1268,7 +1268,7 @@ context = "data-governance"
 definition = "Differencing is an attack on published totals. Someone subtracts the answers for two groups that differ by one person or a few, such as a whole team and the team without one member, and learns the value for those left out, though neither answer shows it."
 section = "differencing-limit"
 example = "difference-two-answers"
-agrees = [{ book = "data-governance-as-code", definition = "Differencing, comparing consecutive reports, is the attack Denning, Denning and Schwartz called a tracker." }]
+agrees = [{ book = "data-governance-as-code", definition = "Differencing is an attack on published totals. Someone subtracts the answers for two groups that differ by one person or a few, such as a whole team and the team without one member, and learns the value for those left out, though neither answer shows it." }]
 
 [concepts.relations]
 prerequisite-of = ["secondary-suppression"]
@@ -1301,17 +1301,17 @@ context = "data-governance"
 definition = "An audit entry is one record in an audit log: who asked for what, when, and what the system did about it. Code writes it at the time of the action, so that someone can check later what happened."
 section = "log-who-asked"
 example = "audit-entries"
-agrees = [{ book = "data-governance-as-code", definition = "an audit log is a record of who did what, when, and with what outcome, kept so that someone can check it later." }]
+agrees = [{ book = "data-governance-as-code", definition = "An audit log is a record of who did what in a system, when, and with what outcome, kept so that someone can check it later." }]
 
 [[concepts]]
 id = "principal"
 term = "principal"
 aliases = ["principals"]
 context = "data-governance"
-definition = "the principal, meaning whoever your sign-in system says is asking"
+definition = "A principal is the identity a request is made under, such as a person, a service account or an application, as confirmed by the sign-in system. Access rules say what each principal may do."
 section = "log-who-asked"
 example = "audit-entries"
-agrees = [{ book = "data-governance-as-code", definition = "The principal is who asks" }]
+agrees = [{ book = "data-governance-as-code", definition = "A principal is the identity a request is made under, such as a person, a service account or an application, as confirmed by the sign-in system. Access rules say what each principal may do." }]
 
 [concepts.relations]
 part-of = ["audit-log"]
@@ -1323,7 +1323,7 @@ context = "data-governance"
 definition = "Deny by default is an access rule under which every request is refused unless another rule explicitly allows it. Anything new or forgotten, such as a table added later, stays closed until someone grants access to it."
 section = "row-filters-in-compiler"
 example = "regional-lead-revenue"
-agrees = [{ book = "data-governance-as-code", definition = "With default allow := false, a request that no allow rule matches is denied, whoever sends it and whatever it asks for." }]
+agrees = [{ book = "data-governance-as-code", definition = "Deny by default is an access rule under which every request is refused unless another rule explicitly allows it. Anything new or forgotten, such as a table added later, starts closed unless a rule is broad enough to cover it." }]
 
 [[concepts]]
 id = "scorecard"
@@ -1368,7 +1368,7 @@ id = "judge"
 term = "judge"
 aliases = ["judges", "model as a judge", "LLM judge"]
 context = "llm-evaluation"
-definition = "a judge, a model call that grades an answer against a rubric and returns a verdict"
+definition = "A judge, in testing language models, is a model that grades a system's answer against a rubric or a reference answer and returns a verdict, such as pass or fail. It stands in for a human grader when there are too many answers to read."
 section = "judge-what-cannot-be-compared"
 example = "judge-an-explanation"
 agrees = [{ book = "evaluating-llm-applications", definition = "A judge, in testing language models, is a model that grades a system's answer against a rubric or a reference answer and returns a verdict, such as pass or fail. It stands in for a human grader when there are too many answers to read." }]
@@ -1439,9 +1439,9 @@ id = "self-preference"
 term = "self-preference"
 aliases = ["self-enhancement bias"]
 context = "llm-evaluation"
-definition = "Self-preference, a judge that \"scores its own outputs higher than others' while human annotators consider them of equal quality\" (Panickssery et al.), is a known bias"
+definition = "Self-preference is the tendency of a language model that grades answers to favour those it wrote itself over others of equal quality."
 section = "calibrate-the-judge"
-agrees = [{ book = "evaluating-llm-applications", definition = "self-preference: whether the judge favours answers written by its own model over answers of equal quality." }]
+agrees = [{ book = "evaluating-llm-applications", definition = "Self-preference is the tendency of a language model that grades answers to favour those it wrote itself over others of equal quality." }]
 
 [[concepts]]
 id = "familiarity"
@@ -1508,7 +1508,7 @@ id = "model-context-protocol"
 term = "Model Context Protocol"
 aliases = ["MCP"]
 context = "ai-agents"
-definition = "MCP is an open protocol in which an application, the host, runs a client for each server it connects to, and a server offers tools that the host's model can call."
+definition = "The Model Context Protocol (MCP) is an open standard for connecting AI applications to outside tools and data. A program that offers them, called a server, can then work with any application that supports the protocol."
 section = "serve-over-mcp"
 wikidata = "Q133436854"
 
@@ -1533,7 +1533,7 @@ id = "mcp-server"
 term = "server"
 aliases = ["MCP server", "servers"]
 context = "ai-agents"
-definition = "A server, in the Model Context Protocol, is a program that offers tools, data or prompts to AI applications through a standard interface. The application, called the host, connects to it and lets its model use what it offers."
+definition = "A server, in the Model Context Protocol, is a program that offers tools, data or prompts to AI applications through a standard interface. The application that connects to it, called the host, decides what its model sees of them."
 section = "serve-over-mcp"
 
 [concepts.relations]
@@ -1638,7 +1638,7 @@ context = "ai-agents"
 definition = "In the Model Context Protocol, a tool execution error is a failure inside a tool, such as a failed API call or an invalid input, returned as a normal result with `isError` set to true, so that the model can read it and try again."
 section = "return-provenance"
 example = "tool-result-with-provenance"
-agrees = [{ book = "model-context-protocol-in-practice", definition = "A tool execution error is an ordinary result with isError set to true, for an API failure, an invalid input or a broken business rule." }]
+agrees = [{ book = "model-context-protocol-in-practice", definition = "In the Model Context Protocol, a tool execution error is a failure inside a tool, such as a failed API call or an invalid input, returned as a normal result with `isError` set to true, so that the model can read it and try again." }]
 
 [concepts.relations]
 contrasts-with = ["decline"]
